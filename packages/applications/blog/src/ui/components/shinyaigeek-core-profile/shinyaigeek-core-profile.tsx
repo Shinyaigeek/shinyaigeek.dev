@@ -35,23 +35,24 @@ export const ShinyaigeekCoreProfile: FunctionComponent = function () {
 					🕸
 				</g-emoji>{" "}
 				/{" "}
-				<span data-text="Reliable Web Enthusiast" className={glitch}>
-					Reliable Web Enthusiast
+				<span data-text="Building Software Factory" className={glitch}>
+					Building Software Factory
 				</span>{" "}
-				<g-emoji fallback-src="/assets/static/fire.png" alias="fire">
-					🔥
-				</g-emoji>
+				<span role="img" aria-label="factory">
+					🏭
+				</span>
 			</div>
 			<div className={word}>
-				Crafting high-performance, accessible, and reliable web applications
-				that deliver exceptional user experiences.
+				Building the factory, not the screen: loops where AI agents ship, verify
+				and fix reliable, high-quality software, and humans stay on the loop.
 			</div>
 			<div className={skillsSection}>
+				<span className={skillTag}>AI Agents</span>
+				<span className={skillTag}>Claude Code</span>
 				<span className={skillTag}>TypeScript</span>
-				<span className={skillTag}>React</span>
 				<span className={skillTag}>Node.js</span>
-				<span className={skillTag}>HTTP</span>
-				<span className={skillTag}>Rust</span>
+				<span className={skillTag}>Build Systems</span>
+				<span className={skillTag}>Observability</span>
 			</div>
 			<div className={mySnsBox}>
 				<div className={snsIcon}>

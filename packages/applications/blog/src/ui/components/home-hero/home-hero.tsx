@@ -25,13 +25,20 @@ interface Props {
 	language: "ja" | "en";
 }
 
-const SKILLS = ["TypeScript", "React", "Node.js", "Rust", "HTTP", "GCP"];
+const SKILLS = [
+	"AI Agents",
+	"Claude Code",
+	"TypeScript",
+	"Node.js",
+	"Build Systems",
+	"Observability",
+];
 
 const COPY = {
 	ja: {
 		greeting: "Hi 👋 I'm",
 		tagline:
-			"Web のパフォーマンスと信頼性を軸に、プラットフォーム側から開発者とユーザーの体験を底上げすることを仕事にしています。",
+			"アプリケーションの信頼性と品質を軸に、AI エージェントがソフトウェアを作り、確かめ、直し続ける工場を作っています。人間はループの中ではなく上に立ち、計測・検証ハーネス・ガードレールが品質を守りながらループを回す。その基盤づくりが仕事です。",
 		// CTA labels stay English in both locales — they match the "Contact Me"
 		// already used on the profile card, and the Japanese renderings read
 		// clunky next to an English hero.
@@ -41,7 +48,7 @@ const COPY = {
 	en: {
 		greeting: "Hi 👋 I'm",
 		tagline:
-			"I work on the platform side of the web — performance, reliability, and the developer experience that keeps both of them honest.",
+			"I build software factories around application reliability and quality: the measurement, verification harnesses and guardrails that let AI agents keep shipping, checking and fixing software without letting quality slip, with humans on the loop rather than in it.",
 		profile: "View Profile",
 		contact: "Contact Me",
 	},
@@ -64,10 +71,10 @@ export const HomeHero: FunctionComponent<Props> = ({ language }) => {
 						Software Engineer
 					</span>
 					<span className={roleSeparator}>/</span>
-					<span data-text="Reliable Web Enthusiast" className={glitch}>
-						Reliable Web Enthusiast
+					<span data-text="Building Software Factory" className={glitch}>
+						Building Software Factory
 					</span>
-					<span aria-hidden="true">🔥</span>
+					<span aria-hidden="true">🏭</span>
 				</p>
 
 				<p className={tagline}>{copyText.tagline}</p>

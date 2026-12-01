@@ -32,7 +32,7 @@ const COPY = {
 		experienceEyebrow: "Experience",
 		experienceTitle: "職歴",
 		experienceDescription:
-			"Web フロントエンドからプラットフォーム / SRE 領域まで、プロダクトの信頼性とデリバリー速度に効く仕事を中心にやってきました。",
+			"Web フロントエンドからプラットフォーム / SRE 領域を経て、いまは AI エージェントが改善を回し続ける開発基盤を作っています。",
 		experienceAction: "すべての職歴",
 		writingEyebrow: "Writing",
 		writingTitle: "書いたもの・話したもの",
@@ -47,7 +47,7 @@ const COPY = {
 		experienceEyebrow: "Experience",
 		experienceTitle: "Where I've worked",
 		experienceDescription:
-			"From web frontend to platform and reliability engineering — mostly work that moves the needle on how fast and how safely a product ships.",
+			"From web frontend through platform and reliability engineering to where I am now: building the platform AI agents run a product's improvement loop on.",
 		experienceAction: "Full history",
 		writingEyebrow: "Writing",
 		writingTitle: "Articles & talks",
