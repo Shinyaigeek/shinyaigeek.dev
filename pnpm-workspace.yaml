@@ -85,13 +85,9 @@ audit:
 
 overrides:
   rollup: 4.62.2
-  # miniflare pins undici and sharp to exact versions in every release so far,
-  # so no wrangler upgrade picks up their advisories (undici GHSA batch fixed in
-  # 7.30.1, sharp in 0.35.5). Drop these once miniflare's own pins move past
-  # them.
-  miniflare>undici: ^7.30.1
-  miniflare>sharp: ^0.35.5
-  # Pinned exactly as well; GHSA-37g9-w4hg-h9qr is fixed in 8.23.0.
+  # miniflare pins ws exactly in every release so far, so no wrangler upgrade
+  # picks up GHSA-37g9-w4hg-h9qr, fixed in 8.23.0. Drop this once miniflare's
+  # own pin moves past it.
   miniflare>ws: ^8.23.0
   # satori pins fflate 0.7.3 exactly; 0.7.5 is the patch with the fix. Only the
   # OG image build uses it.
