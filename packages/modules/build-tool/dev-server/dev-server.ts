@@ -128,6 +128,16 @@ ${mounts.map((mount) => `<li><code>${mount.prefix}</code> → <code>${mount.dire
 <p>This page reloads itself once the next build finishes.</p>
 `;
 
+const sendHtml = (response: ServerResponse, status: number, html: string) => {
+	const body = injectLiveReload(html);
+	response.writeHead(status, {
+		...NO_STORE,
+		"Content-Type": "text/html; charset=utf-8",
+		"Content-Length": Buffer.byteLength(body),
+	});
+	response.end(body);
+};
+
 export const startDevServer = async ({
 	port,
 	mounts,
@@ -141,16 +151,6 @@ export const startDevServer = async ({
 
 	const liveReloadClients = new Set<ServerResponse>();
 	let generation = 0;
-
-	const sendHtml = (response: ServerResponse, status: number, html: string) => {
-		const body = injectLiveReload(html);
-		response.writeHead(status, {
-			...NO_STORE,
-			"Content-Type": "text/html; charset=utf-8",
-			"Content-Length": Buffer.byteLength(body),
-		});
-		response.end(body);
-	};
 
 	const server = http.createServer(async (request, response) => {
 		const requestUrl = new URL(

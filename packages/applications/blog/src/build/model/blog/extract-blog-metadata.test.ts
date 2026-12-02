@@ -23,7 +23,7 @@ describe("extractBlogMetadata", () => {
 		const result = extractBlogMetadata(content);
 
 		expect(isOk(result)).toBe(true);
-		expect(unwrapOk(result)).toMatchFileSnapshot(
+		await expect(unwrapOk(result)).toMatchFileSnapshot(
 			"./__snapshot__/extract-blog-metadata/valid-blog.txt",
 		);
 	});

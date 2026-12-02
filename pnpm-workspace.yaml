@@ -14,6 +14,12 @@ packages:
 # an immature pick abort the install instead of quietly excluding itself.
 minimumReleaseAge: 10080
 minimumReleaseAgeStrict: true
+# Security fixes taken before their week is up, as name@exact.version. Drop
+# each once it is a week old.
+minimumReleaseAgeExclude:
+  # GHSA-ghv9-86vm-4v8m (critical), published 2026-11-28.
+  - cross-spawn@7.1.0
+
 # Never wave a package through because the registry did not report a publish
 # time -- no time, no maturity, no install.
 minimumReleaseAgeIgnoreMissingTime: false
@@ -79,12 +85,10 @@ audit:
 
 overrides:
   rollup: 4.62.2
-  # miniflare pins undici and sharp to exact versions in every release so far,
-  # so no wrangler upgrade picks up their advisories (undici GHSA batch fixed in
-  # 7.30.1, sharp in 0.35.5). Drop these once miniflare's own pins move past
-  # them.
-  miniflare>undici: ^7.30.1
-  miniflare>sharp: ^0.35.5
+  # miniflare pins ws exactly in every release so far, so no wrangler upgrade
+  # picks up GHSA-37g9-w4hg-h9qr, fixed in 8.23.0. Drop this once miniflare's
+  # own pin moves past it.
+  miniflare>ws: ^8.23.0
   # satori pins fflate 0.7.3 exactly; 0.7.5 is the patch with the fix. Only the
   # OG image build uses it.
   satori>fflate: ^0.7.5

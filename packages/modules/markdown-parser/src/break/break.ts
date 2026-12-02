@@ -1,6 +1,6 @@
 import type { Break } from "mdast";
 import type { BreakNode } from "../ast";
 
-export const mapBreak: (node: Break) => BreakNode = (_) => ({
+export const mapBreak: (node: Break) => BreakNode = () => ({
 	type: "break",
 });
