@@ -2,7 +2,7 @@
 name: "qain"
 url: https://github.com/Shinyaigeek/qain
 kind: creator
-stars: 0
+stars: 1
 language: TypeScript
 ---
 
