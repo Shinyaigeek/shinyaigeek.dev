@@ -56,7 +56,7 @@
 		"rimraf": "^6.1.4",
 		"tsx": "^4.23.15",
 		"typed-css-modules": "^0.9.1",
-		"vitest": "^4.1.12",
+		"vitest": "^5.1.1",
 		"webpack-merge": "^6.0.1"
 	}
 }
