@@ -39,7 +39,7 @@
 		"@rspack/cli": "^2.3.4",
 		"@rspack/core": "^2.3.4",
 		"@swc/core": "^1.16.22",
-		"@types/node": "^26.1.1",
+		"@types/node": "^26.6.7",
 		"webpack": "^5.113.0"
 	},
 	"peerDependencies": {
