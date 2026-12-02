@@ -43,9 +43,9 @@
 	},
 	"devDependencies": {
 		"@ladle/react": "^5.1.1",
-		"@rspack/cli": "2.1.5",
-		"@rspack/core": "2.1.5",
-		"@swc/core": "^1.15.46",
+		"@rspack/cli": "2.3.4",
+		"@rspack/core": "2.3.4",
+		"@swc/core": "^1.16.22",
 		"@types/hast": "^3.0.5",
 		"@types/mdast": "^4.0.4",
 		"@types/node": "^26.1.1",
@@ -54,7 +54,7 @@
 		"@types/unist": "^3.0.3",
 		"build-tool": "workspace:*",
 		"rimraf": "^6.1.4",
-		"tsx": "^4.23.1",
+		"tsx": "^4.23.15",
 		"typed-css-modules": "^0.9.1",
 		"vitest": "^4.1.12",
 		"webpack-merge": "^6.0.1"
