@@ -25,8 +25,8 @@
 	"dependencies": {
 		"@resvg/resvg-js": "^2.6.2",
 		"front-matter": "^4.0.2",
-		"hast-util-select": "^6.0.4",
-		"marked": "^18.0.7",
+		"hast-util-select": "^6.0.5",
+		"marked": "^18.3.0",
 		"option-t": "^56.1.2",
 		"react": "^19.3.1",
 		"react-aria-components": "^1.22.1",
@@ -39,7 +39,7 @@
 		"satori": "^0.63.2",
 		"ssg-router": "workspace:*",
 		"unified": "^11.0.5",
-		"unist-util-visit": "^5.1.0"
+		"unist-util-visit": "^5.2.0"
 	},
 	"devDependencies": {
 		"@ladle/react": "^5.1.1",
