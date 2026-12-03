@@ -1,5 +1,6 @@
 ---
 company: LegalScape Inc.
+logo: legalscape.png
 startDate: "2024/09"
 endDate: "2025/02"
 position: Part-time Job

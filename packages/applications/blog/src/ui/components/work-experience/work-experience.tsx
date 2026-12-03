@@ -1,7 +1,9 @@
 import type { FunctionComponent } from "react";
 import { Language } from "../../../build/model/language/language.entity";
 import type { WorkExperience as WorkExperienceType } from "../../../build/model/work-experience/work-experience.entity";
+import { CompanyLogo } from "../company-logo/company-logo";
 import {
+	companyRow,
 	entriesList,
 	entryItem,
 	entryLink,
@@ -31,7 +33,13 @@ export const WorkExperience: FunctionComponent<Props> = ({
 			<ul className={lists}>
 				{workExperiences.map((experience) => (
 					<li key={experience.slug}>
-						<h3>{experience.metadata.company}</h3>
+						<div className={companyRow}>
+							<CompanyLogo
+								company={experience.metadata.company}
+								logo={experience.metadata.logo}
+							/>
+							<h3>{experience.metadata.company}</h3>
+						</div>
 						<p>
 							<time dateTime={experience.metadata.startDate}>
 								{experience.metadata.startDate}

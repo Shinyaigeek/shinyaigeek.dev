@@ -40,6 +40,10 @@ const validateMetadata = function (
 		return false;
 	}
 
+	if (metadata.logo !== undefined && typeof metadata.logo !== "string") {
+		return false;
+	}
+
 	// Optional fields
 	if (metadata.endDate !== undefined && typeof metadata.endDate !== "string") {
 		return false;

@@ -1,4 +1,5 @@
 declare const styles: {
+  readonly "companyRow": string;
   readonly "entriesList": string;
   readonly "entryItem": string;
   readonly "entryLink": string;

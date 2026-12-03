@@ -1,5 +1,6 @@
 ---
 company: Recruit
+logo: recruit.png
 startDate: "2020/10"
 endDate: "2020/11"
 position: Summer Internship Student

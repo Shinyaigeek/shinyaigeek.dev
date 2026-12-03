@@ -1,5 +1,6 @@
 ---
 company: Ubie, Inc.
+logo: ubie.png
 startDate: "2025/08"
 position: Full-time employee
 role: Platform Engineer

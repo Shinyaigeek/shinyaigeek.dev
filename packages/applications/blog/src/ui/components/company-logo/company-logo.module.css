@@ -1,0 +1,39 @@
+.tile {
+    flex: none;
+    box-sizing: border-box;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    /* The marks are drawn for a white page, so the tile stays white in the dark theme too. */
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.small {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.4rem;
+}
+
+.image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.small.monogram {
+    font-size: 0.875rem;
+}

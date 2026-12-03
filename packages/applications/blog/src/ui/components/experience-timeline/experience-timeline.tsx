@@ -1,5 +1,6 @@
 import type { FunctionComponent } from "react";
 import type { WorkExperience } from "../../../build/model/work-experience/work-experience.entity";
+import { CompanyLogo } from "../company-logo/company-logo";
 import {
 	body,
 	company,
@@ -55,6 +56,11 @@ export const ExperienceTimeline: FunctionComponent<Props> = ({
 
 						<div className={body}>
 							<div className={companyRow}>
+								<CompanyLogo
+									company={metadata.company}
+									logo={metadata.logo}
+									size="small"
+								/>
 								<h3 className={company}>{metadata.company}</h3>
 								{isCurrent && (
 									<span className={currentBadge}>{copy.current}</span>

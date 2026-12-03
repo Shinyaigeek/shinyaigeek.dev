@@ -1,5 +1,6 @@
 ---
 company: Plaid, Inc.
+logo: plaid.png
 startDate: "2022/04"
 endDate: "2023/12"
 position: Part-time employee

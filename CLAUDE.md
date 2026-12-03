@@ -148,6 +148,20 @@ The shared parts — the static server, the live-reload transport, the watch and
 debounce helpers — live in `build-tool/dev-server` and are imported by both
 apps' `scripts/dev.ts`.
 
+### Company logos in the career lists
+
+A work experience's frontmatter may name a `logo`, a file under
+`blog/src/assets/static/companies/`. The profile's list and the home page's
+timeline both draw it through `CompanyLogo`; an entry without one gets a
+monogram tile instead, which is what VOYAGE GROUP and MOSHIMOS have — neither
+has a site of its own left to take a mark from. A test fails when a `logo`
+names a file that is not there.
+
+The files are each company's own site icon, normalised to 96x96 on white:
+opaque icons are only resized, transparent ones are trimmed, fitted to 68px
+and centred. The tile stays white in the dark theme because the marks are
+drawn for a white page.
+
 ### Design tokens
 
 Tokens live in `blog/src/ui/styles/tokens.css`, a plain (non-module) stylesheet keyed off `html` / `html[data-theme="..."]`. Keep them out of `.module.css` files: CSS Modules scopes custom properties to the file that declares them, so a token declared in a module gets a hashed name while `var(--token)` in every other component keeps the literal name and silently stops resolving.

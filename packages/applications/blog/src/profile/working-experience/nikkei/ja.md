@@ -1,5 +1,6 @@
 ---
 company: 株式会社日本経済新聞社
+logo: nikkei.png
 startDate: "2022/04"
 endDate: "2025/07"
 position: Full-time employee
