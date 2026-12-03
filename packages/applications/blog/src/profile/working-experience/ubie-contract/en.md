@@ -1,5 +1,6 @@
 ---
 company: Ubie, Inc.
+logo: ubie.png
 startDate: "2024/01"
 endDate: "2025/07"
 position: Part-time employee

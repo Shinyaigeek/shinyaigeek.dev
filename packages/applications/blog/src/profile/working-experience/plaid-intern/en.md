@@ -1,5 +1,6 @@
 ---
 company: Plaid, Inc.
+logo: plaid.png
 startDate: "2022/02"
 endDate: "2022/03"
 position: Long-term Internship Student

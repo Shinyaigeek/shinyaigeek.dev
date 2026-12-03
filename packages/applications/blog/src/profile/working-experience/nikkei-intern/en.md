@@ -1,5 +1,6 @@
 ---
 company: Nikkei, Inc.
+logo: nikkei.png
 startDate: "2019/04"
 endDate: "2022/03"
 position: Long-term Internship Student

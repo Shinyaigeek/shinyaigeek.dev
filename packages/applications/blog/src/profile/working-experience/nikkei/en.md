@@ -1,5 +1,6 @@
 ---
 company: Nikkei Inc.
+logo: nikkei.png
 startDate: "2022/04"
 endDate: "2025/07"
 position: Full-time employee

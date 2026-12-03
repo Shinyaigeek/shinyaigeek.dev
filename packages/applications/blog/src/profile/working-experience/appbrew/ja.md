@@ -1,5 +1,6 @@
 ---
 company: 株式会社appbrew
+logo: appbrew.png
 startDate: "2026/03"
 position: Part-time employee
 role: Frontend / AI-Ops Architect

@@ -1,5 +1,6 @@
 ---
 company: 株式会社日本経済新聞社
+logo: nikkei.png
 startDate: "2019/04"
 endDate: "2022/03"
 position: Long-term Internship Student

@@ -1,5 +1,6 @@
 ---
 company: Cybozu
+logo: cybozu.png
 startDate: "2020/09"
 endDate: "2020/09"
 position: Summer Internship Student

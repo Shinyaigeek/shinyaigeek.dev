@@ -2,6 +2,8 @@ import type { Language } from "../language/language.entity";
 
 export interface WorkExperienceMetadata {
 	company: string;
+	/** A file under `src/assets/static/companies/`. Entries without one get a monogram. */
+	logo?: string;
 	startDate: string;
 	endDate?: string;
 	position?: string;
