@@ -16,6 +16,6 @@ The factory stands on the foundational layers I have always been good at: build 
 
 I try not to keep technical decisions to myself, encoding them as conventions, guardrails, static analysis rules and skills for agents so that they stay with the team after I move on. The less a person has to remember, the more correctly the factory runs without one.
 
-Additionally, I contribute to OSS. I am a core contributor of pnpm, where I mainly worked on its task runner. I commit continuously to OpenUI, a Generative UI framework, and keep sending upstream fixes to vitest, biome and oxc-project. On my own I build tools for observing and verifying the loops agents run, such as cc-skills-usage, which analyzes Claude Code skill usage, and qain, a semantic style regression testing tool for browsers.
+Additionally, I contribute to OSS. I am a core contributor of pnpm, where I mainly worked on its task runner. I commit continuously to OpenUI, a Generative UI framework, where I am listed as an OpenUI Champion, and keep sending upstream fixes to vitest, biome and oxc-project. On my own I build tools for observing and verifying the loops agents run, such as cc-skills-usage, which analyzes Claude Code skill usage, and qain, a semantic style regression testing tool for browsers.
 
 Messages about software development job is welcome!
