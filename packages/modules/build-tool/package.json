@@ -36,10 +36,10 @@
 		}
 	},
 	"devDependencies": {
-		"@rspack/cli": "^2.3.4",
-		"@rspack/core": "^2.3.4",
+		"@rspack/cli": "^2.3.6",
+		"@rspack/core": "^2.3.6",
 		"@swc/core": "^1.16.22",
-		"@types/node": "^26.6.7",
+		"@types/node": "^26.6.11",
 		"webpack": "^5.113.0"
 	},
 	"peerDependencies": {

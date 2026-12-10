@@ -185,17 +185,17 @@ pnpm run ci        # all of the above, the way CI runs them
 
 `ci` is the one script that needs `pnpm run`: bare `pnpm ci` hits pnpm's own
 built-in `ci` command. It used to fail with `ERR_PNPM_CI_NOT_IMPLEMENTED`, which
-at least made the mistake obvious; pnpm 11 implements it, so it now deletes
+at least made the mistake obvious; since pnpm 11 it is implemented, so it now deletes
 every `node_modules` and reinstalls from the lockfile without ever reaching the
 script.
 
-The repo is on **pnpm 11**, pinned through `packageManager`. Settings no longer
-come from package.json's `pnpm` field — pnpm 11 ignores it and warns about each
-key it drops — so everything below lives in `pnpm-workspace.yaml`.
+The repo is on **pnpm 12**, pinned through `packageManager`. Settings no longer
+come from package.json's `pnpm` field — pnpm has ignored it since 11, warning
+about each key it drops — so everything below lives in `pnpm-workspace.yaml`.
 
 Node 26 no longer bundles **corepack**. `pmOnFail` keeps its default,
 `download`, which is what still holds the `packageManager` pin locally: a pnpm
-that is not 11.18.0 fetches that version and hands over to it rather than
+that is not 12.26.0 fetches that version and hands over to it rather than
 running as itself. The GitHub runner image does still ship corepack, which is
 what `corepack enable pnpm` in the workflows picks up.
 
@@ -261,10 +261,7 @@ reach, because that package pins the vulnerable version or a range below the fix
 
 | override | why it can't come from upstream | drop it when |
 | --- | --- | --- |
-| `miniflare>ws` | every miniflare release pins it exactly | miniflare's pin passes 8.23.0 |
-| `satori>fflate` | satori pins fflate 0.7.3 exactly | satori's pin passes 0.7.5 |
 | `typed-css-modules>glob` | its newest release asks for glob ^10; the fix is in 14 | typed-css-modules moves to glob 14 |
-| `nanoid@3`, `source-map-js` | vite 6 under `@ladle/react` resolves an older postcss | ladle moves off vite 6 |
 
 Each is scoped to the one parent that needs it, so nothing else in the tree is
 moved. When `pnpm audit` goes red again, check this table before adding a row:
