@@ -1,5 +1,4 @@
 import { webpackBaseConfig } from "build-tool";
-// @ts-ignore
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import type webpack from "webpack";
 import { merge } from "webpack-merge";

@@ -64,18 +64,16 @@ export const parseBlogContent: (
  * for years; letting raw HTML through would start loading it. The blockquote
  * still renders, just as a plain quote.
  *
- * Raw nodes are unparsed strings at this point, hence the regexp rather than a
- * tree walk. It only has to hold against markdown I wrote myself.
+ * Raw nodes are unparsed strings, hence the regexp. Parsing them into the tree
+ * with rehype-raw and removing the element was tried: from hast-util-raw 9.2
+ * the reparse drops the blank first line of a fenced code block, so it changes
+ * articles that have nothing to do with raw HTML. The regexp only has to hold
+ * against markdown I wrote myself.
  */
 const stripRawScripts: Plugin<[], Root> = () => {
 	return (tree) => {
-		visit(tree, (node) => {
-			if (node.type !== "raw") {
-				return;
-			}
-
-			const raw = node as unknown as { value: string };
-			raw.value = raw.value.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "");
+		visit(tree, "raw", (node) => {
+			node.value = node.value.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "");
 		});
 	};
 };

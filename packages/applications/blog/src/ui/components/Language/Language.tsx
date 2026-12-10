@@ -1,4 +1,5 @@
 import type { FunctionComponent, ReactElement } from "react";
+import { Language as LanguageCode } from "../../../build/model/language/language.entity";
 import { siteOrigin } from "../../../universal/site-origin";
 import {
 	languageArrow,
@@ -11,47 +12,38 @@ import {
 } from "./Language.module.css";
 
 interface Props {
-	currentLanguage: languageType;
+	currentLanguage: LanguageCode;
 	currentPath: string;
 }
 
-export type languageType = "ja" | "en";
-// TODO
-export const languages = new Map<
-	languageType,
-	{
-		name: string;
-		icon: ReactElement;
-	}
->();
-languages.set("ja", {
-	name: "日本語",
-	icon: (
-		<g-emoji fallback-src="/assets/static/jp.png" alias="Japan">
-			🇯🇵
-		</g-emoji>
-	),
-});
-languages.set("en", {
-	name: "English",
-	icon: (
-		<span>
-			<g-emoji fallback-src="/assets/static/us.png" alias="America">
-				🇺🇸
+const languages: Record<LanguageCode, { name: string; icon: ReactElement }> = {
+	ja: {
+		name: "日本語",
+		icon: (
+			<g-emoji fallback-src="/assets/static/jp.png" alias="Japan">
+				🇯🇵
 			</g-emoji>
-			<g-emoji fallback-src="/assets/static/gb.png" alias="United States">
-				🇬🇧
-			</g-emoji>
-		</span>
-	),
-});
+		),
+	},
+	en: {
+		name: "English",
+		icon: (
+			<span>
+				<g-emoji fallback-src="/assets/static/us.png" alias="America">
+					🇺🇸
+				</g-emoji>
+				<g-emoji fallback-src="/assets/static/gb.png" alias="United States">
+					🇬🇧
+				</g-emoji>
+			</span>
+		),
+	},
+};
 
 export const Language: FunctionComponent<Props> = ({
 	currentLanguage,
 	currentPath,
 }) => {
-	const currentLanguageInfo = languages.get(currentLanguage);
-
 	return (
 		<>
 			<div className={languageWrapper}>
@@ -63,7 +55,7 @@ export const Language: FunctionComponent<Props> = ({
 					aria-expanded="false"
 				>
 					<span role="img" aria-label="current language">
-						{currentLanguageInfo?.icon}
+						{languages[currentLanguage].icon}
 					</span>
 					<svg
 						width="16"
@@ -90,7 +82,8 @@ export const Language: FunctionComponent<Props> = ({
 				data-language-dropdown
 				style={{ display: "none" }}
 			>
-				{Array.from(languages.keys()).map((language) => {
+				{Object.values(LanguageCode).map((language) => {
+					const { name, icon } = languages[language];
 					const isActive = language === currentLanguage;
 					return (
 						<a
@@ -99,11 +92,9 @@ export const Language: FunctionComponent<Props> = ({
 							className={`${languageStyle} ${isActive ? "active" : ""}`}
 						>
 							<span role="img" aria-label="country">
-								{languages.get(language)?.icon}
+								{icon}
 							</span>
-							<span className={languageName}>
-								{languages.get(language)?.name}
-							</span>
+							<span className={languageName}>{name}</span>
 							{isActive && (
 								<svg
 									width="16"
