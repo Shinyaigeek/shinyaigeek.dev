@@ -26,7 +26,7 @@ export class EducationRepository {
 			process.cwd(),
 			"src/profile/education",
 			institution,
-			`${language}.md`,
+			`${language}.mdx`,
 		);
 
 		const educationContent =
@@ -65,7 +65,7 @@ export class EducationRepository {
 			const mdPath = this.filePathInfrastructure.resolve(
 				educationDir,
 				institutionDir,
-				`${language}.md`,
+				`${language}.mdx`,
 			);
 
 			// Check if the language-specific file exists

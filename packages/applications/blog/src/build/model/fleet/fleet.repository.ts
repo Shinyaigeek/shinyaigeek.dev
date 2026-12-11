@@ -34,7 +34,7 @@ export class FleetRepository {
 			const fleetPath = this.filePathInfrastructure.resolve(
 				process.cwd(),
 				fleetDirectory(language),
-				`${slug}.md`,
+				`${slug}.mdx`,
 			);
 			const fleetContent = await this.fileIOInfrastructure.readFile(fleetPath);
 
@@ -48,7 +48,7 @@ export class FleetRepository {
 
 			return createOk(
 				new FleetContent(
-					{ ...metadata, path: slug.replace(".md", "") },
+					{ ...metadata, path: slug.replace(".mdx", "") },
 					slides,
 					language,
 					markdown,
@@ -72,7 +72,7 @@ export class FleetRepository {
 						fleetDirectory(language),
 					),
 				)
-			).map((fleetPath) => fleetPath.replace(".md", ""));
+			).map((fleetPath) => fleetPath.replace(".mdx", ""));
 
 			if (fleetPaths.length === 0) {
 				return createOk([]);

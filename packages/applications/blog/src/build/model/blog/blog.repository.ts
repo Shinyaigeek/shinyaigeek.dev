@@ -26,7 +26,7 @@ export class BlogRepository {
 			process.cwd(),
 			"src/articles/",
 			language === Language.ja ? "public" : "en",
-			`${slug}.md`,
+			`${slug}.mdx`,
 		);
 		const blogContent = await this.fileIOInfrastructure.readFile(blogPath);
 
@@ -40,7 +40,7 @@ export class BlogRepository {
 
 		return createOk(
 			new BlogContent(
-				{ ...metadata, path: slug.replace(".md", "") },
+				{ ...metadata, path: slug.replace(".mdx", "") },
 				body,
 				language,
 				markdown,
@@ -58,7 +58,7 @@ export class BlogRepository {
 					language === Language.ja ? "src/articles/public" : "src/articles/en",
 				),
 			)
-		).map((blogPath) => blogPath.replace(".md", ""));
+		).map((blogPath) => blogPath.replace(".mdx", ""));
 
 		const blogResults = await Promise.all(
 			blogPaths.map(async (blogPath) => {

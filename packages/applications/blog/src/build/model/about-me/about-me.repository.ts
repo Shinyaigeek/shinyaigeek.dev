@@ -13,7 +13,7 @@ export class AboutMeRepository {
 
 	async getAboutMe(language: Language): Promise<AboutMe> {
 		const aboutMeDir = join(this.profileDir, "about-me");
-		const filePath = join(aboutMeDir, `${language}.md`);
+		const filePath = join(aboutMeDir, `${language}.mdx`);
 
 		try {
 			const content = await readFile(filePath, "utf-8");

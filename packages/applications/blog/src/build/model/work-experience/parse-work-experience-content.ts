@@ -1,9 +1,5 @@
 import { type Result, createOk, isErr, unwrapOk } from "option-t/plain_result";
-import rehypeStringify from "rehype-stringify";
-import remarkGfm from "remark-gfm";
-import remarkParse from "remark-parse";
-import remarkRehype from "remark-rehype";
-import { unified } from "unified";
+import { renderMdx } from "../../content/render-mdx";
 import { extractWorkExperienceMetadata } from "./extract-work-experience-metadata";
 import type { WorkExperienceMetadata } from "./work-experience.entity";
 
@@ -29,15 +25,7 @@ export const parseWorkExperienceContent: (
 		extractMetadataResult,
 	);
 
-	// Parse markdown to HTML
-	const parsed = await unified()
-		.use(remarkParse)
-		.use(remarkGfm)
-		.use(remarkRehype)
-		.use(rehypeStringify)
-		.process(markdownContent);
-
-	const body = parsed.toString();
+	const body = await renderMdx(markdownContent);
 
 	return createOk({
 		metadata,

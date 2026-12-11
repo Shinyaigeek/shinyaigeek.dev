@@ -1,1 +1,0 @@
-*hoge* _fuga_

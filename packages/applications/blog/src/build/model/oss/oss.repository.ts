@@ -26,7 +26,7 @@ export class OSSRepository {
 			process.cwd(),
 			"src/profile/oss",
 			slug,
-			`${language}.md`,
+			`${language}.mdx`,
 		);
 
 		const projectContent =
@@ -60,7 +60,7 @@ export class OSSRepository {
 			const mdPath = this.filePathInfrastructure.resolve(
 				ossDir,
 				projectDir,
-				`${language}.md`,
+				`${language}.mdx`,
 			);
 
 			// Check if the language-specific file exists

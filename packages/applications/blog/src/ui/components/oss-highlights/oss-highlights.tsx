@@ -29,11 +29,16 @@ const COPY = {
 const toPlainText = (html: string): string =>
 	html
 		.replace(/<[^>]*>/g, " ")
+		.replace(/&#x([0-9a-f]+);/gi, (_, hex: string) =>
+			String.fromCodePoint(Number.parseInt(hex, 16)),
+		)
+		.replace(/&#(\d+);/g, (_, decimal: string) =>
+			String.fromCodePoint(Number(decimal)),
+		)
 		.replace(/&amp;/g, "&")
 		.replace(/&lt;/g, "<")
 		.replace(/&gt;/g, ">")
 		.replace(/&quot;/g, '"')
-		.replace(/&#39;/g, "'")
 		.replace(/\s+/g, " ")
 		.trim();
 

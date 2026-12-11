@@ -50,7 +50,7 @@ export class WorkExperienceRepository {
 			process.cwd(),
 			"src/profile/working-experience",
 			company,
-			`${language}.md`,
+			`${language}.mdx`,
 		);
 
 		const experienceContent =
@@ -89,7 +89,7 @@ export class WorkExperienceRepository {
 			const mdPath = this.filePathInfrastructure.resolve(
 				workExperienceDir,
 				companyDir,
-				`${language}.md`,
+				`${language}.mdx`,
 			);
 
 			// Check if the language-specific file exists

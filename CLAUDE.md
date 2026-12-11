@@ -10,10 +10,36 @@ This is a monorepo for Shinyaigeek's tech blog (https://shinyaigeek.dev) using p
 - **packages/applications/labs/** — experimental projects showcase: a React SSG built with webpack, served at labs.shinyaigeek.dev
 - **packages/applications/worker/** — Cloudflare Worker that redirects English-preferring visitors on the bare and www hosts to the English host, and answers `Accept: text/markdown` on a directory URL with its `index.md`
 - **packages/modules/build-tool/** — shared Rspack and webpack base configs, exported as TypeScript source, plus the dev server both apps are served from
-- **packages/modules/markdown-parser/** — standalone markdown AST mapper (not yet wired into the blog)
 - **packages/modules/ssg-router/** — the routing utilities the blog's and labs' static generation are both built on
 
-The blog serves Japanese and English content, parses markdown with unified/remark/rehype, and renders every page to static HTML at build time.
+The blog serves Japanese and English content, written as MDX, and renders every page to static HTML at build time.
+
+### Content is MDX
+
+Articles, fleets and profile entries are `.mdx` files, and all of them render
+through `src/build/content/render-mdx.tsx`: `@mdx-js/mdx` compiles the source,
+and the result is rendered to an HTML string the page embeds. Remark and rehype
+plugins still apply — references, highlighting, heading ids — since MDX is
+built on both.
+
+What content can render besides Markdown is the registry in
+`src/ui/content/components.tsx`. A lowercase key replaces the element Markdown
+produces (`table` gets its scroll container there, `img` its `loading="lazy"`);
+a capitalised key is a component content calls as `<Name />`. Pages ship no
+hydration, so a component in content is rendered once at build time. A
+component with a stylesheet has to be reachable from `src/client/main.tsx`,
+like every page component.
+
+Three things bite when writing MDX rather than Markdown:
+
+- **`{` starts a JavaScript expression.** A literal brace in prose is `\{`.
+  Unescaped, the build fails if the expression does not evaluate, and prints
+  its value if it does.
+- **HTML is JSX.** `className`, `style={{ ... }}`, self-closed `<br />`, and
+  `{/* a comment */}` rather than `<!-- -->`. A `<script>` would be rendered,
+  so do not paste one.
+- **JSX directly under a line of text is inline.** Leave a blank line before a
+  block element, or it lands inside the paragraph above.
 
 ### How the blog build fits together
 
@@ -318,7 +344,7 @@ knowing before adding a package or a dependency:
 
 - It no longer includes every `@types/*` package it happens to find under
   `node_modules`. Name `@types/node` in `compilerOptions.types` the way
-  markdown-parser, ssg-router and build-tool do — importing from `node:` is not
+  ssg-router and build-tool do — importing from `node:` is not
   enough on its own to pull it in.
 - Inside `node_modules` it resolves a `.ts`/`.tsx` source ahead of the `.d.ts`
   generated next to it, and `skipLibCheck` only ever skips `.d.ts`. That is why
@@ -337,7 +363,7 @@ under tsx for the same reason, and import those configs directly.
 
 **oxfmt** (`.oxfmtrc.json`) formats JS/TS with tabs, an 80 column target and double quotes. It deliberately skips:
 
-- **markdown** — these are published articles and markdown-parser's test fixtures; formatting them would rewrite content and break snapshots
+- **markdown and MDX** — these are published articles; formatting them would rewrite content
 - **CSS** — the stylesheets are hand-indented with 4 spaces and are load-bearing
 - **package.json** — pnpm owns the formatting of those
 - **`src/assets/`** — the HTML in there is demo pages embedded in articles, hand

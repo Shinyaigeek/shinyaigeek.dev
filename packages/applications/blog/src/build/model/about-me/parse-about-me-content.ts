@@ -1,9 +1,5 @@
 import parse from "front-matter";
-import rehypeStringify from "rehype-stringify";
-import remarkGfm from "remark-gfm";
-import remarkParse from "remark-parse";
-import remarkRehype from "remark-rehype";
-import { unified } from "unified";
+import { renderMdx } from "../../content/render-mdx";
 import type { AboutMe } from "./about-me.entity";
 import { extractAboutMeMetadata } from "./extract-about-me-metadata";
 
@@ -14,15 +10,7 @@ export const parseAboutMeContent = async (
 	const metadata = extractAboutMeMetadata(parsed.attributes);
 	const markdownContent = parsed.body;
 
-	// Parse markdown to HTML
-	const processed = await unified()
-		.use(remarkParse)
-		.use(remarkGfm)
-		.use(remarkRehype)
-		.use(rehypeStringify)
-		.process(markdownContent);
-
-	const body = processed.toString();
+	const body = await renderMdx(markdownContent);
 
 	return {
 		metadata,
