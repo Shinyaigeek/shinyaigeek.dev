@@ -12,8 +12,6 @@
 
 .chart {
     display: block;
-    /* The grid has a fixed cell size, so it keeps its own intrinsic width and
-       scrolls on narrow screens rather than squashing into unreadable slivers. */
     min-width: 42rem;
 }
 
@@ -25,8 +23,6 @@
 }
 
 .cell {
-    /* Level colours are set per-level below; the shared border keeps empty
-       cells visible against the surface in both themes. */
     stroke: rgba(var(--theme-color-rgb), 0.06);
     stroke-width: 1px;
 }

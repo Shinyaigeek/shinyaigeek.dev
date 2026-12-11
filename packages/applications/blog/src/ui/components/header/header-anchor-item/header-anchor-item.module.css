@@ -16,10 +16,6 @@
     }
 }
 
-/*
- * The header sits on the dark chrome, so these links must opt out of the
- * global `.root a { color: var(--anchor-color) }` accent.
- */
 .anchor a,
 .anchor a:visited {
     color: inherit;

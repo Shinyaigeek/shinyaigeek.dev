@@ -13,15 +13,9 @@ export interface RecentItem {
 	publishedAt: string;
 	path: string;
 	ogp?: string;
-	/** Set only for posts published elsewhere, so the card can say where. */
 	media?: ThirdPartyPublishContent["media"];
 }
 
-/**
- * The articles written here plus the ones published elsewhere, newest first.
- * Both the home page and the post index list exactly this, and used to each
- * build it themselves from the same 40-odd lines.
- */
 export const getRecentItems = async (
 	language: Language,
 ): Promise<RecentItem[]> => {

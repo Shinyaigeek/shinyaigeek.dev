@@ -4,15 +4,10 @@
 		"module": "ESNext",
 		"lib": ["ESNext", "DOM"],
 		"moduleResolution": "bundler",
-		// build-tool exports its configs as .ts source, so the packages that
-		// consume it import paths ending in .ts.
 		"allowImportingTsExtensions": true,
 		"resolveJsonModule": true,
 		"isolatedModules": true,
 		"esModuleInterop": true,
-		// Every package here is bundled (rspack / webpack / wrangler); the build
-		// configs are loaded by rspack natively and by tsx under webpack, so tsc
-		// is only ever used as a type checker.
 		"noEmit": true,
 		"jsx": "react-jsx",
 		"strict": true,

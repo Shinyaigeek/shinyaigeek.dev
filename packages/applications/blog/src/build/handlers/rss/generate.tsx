@@ -26,7 +26,6 @@ export const generateRssPage: GenerateHandler<Context> = async ({
 
 	const blogPosts = unwrapOk(blogPostResults);
 
-	// Sort by publishedAt date in descending order
 	const sortedPosts = blogPosts.sort((a, b) => {
 		const dateA = new Date(a.metadata.publishedAt.replace(/\//g, "-"));
 		const dateB = new Date(b.metadata.publishedAt.replace(/\//g, "-"));

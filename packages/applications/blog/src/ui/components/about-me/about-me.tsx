@@ -5,10 +5,5 @@ interface Props {
 }
 
 export const AboutMe: FunctionComponent<Props> = function ({ body }) {
-	return (
-		<div
-			// The body is markdown authored in this repo, rendered at build time.
-			dangerouslySetInnerHTML={{ __html: body }}
-		/>
-	);
+	return <div dangerouslySetInnerHTML={{ __html: body }} />;
 };

@@ -74,24 +74,10 @@ import { outputFile } from "./handlers/write-output";
 import { registerBuiltAssetsPlugin } from "./plugin/built-assets";
 import { registerLanguagePlugin } from "./plugin/language";
 
-/**
- * Whether to render the OG images.
- *
- * There is one per route, each a satori layout rasterised by resvg at
- * 1920x1080, and together they are the overwhelming majority of a generation:
- * nine of its ten seconds. Nothing in a page's appearance depends on
- * them -- they are what a link unfurls to elsewhere -- so the dev loop turns
- * them off and gets the pages back in about a second. `pnpm build` leaves this
- * unset and renders them all.
- */
 const shouldGenerateOGImages = process.env.SSG_SKIP_OG_IMAGES !== "1";
 
 const router = new Router<Context>();
 
-/**
- * Registering a route from a directory listing is asynchronous, so these have
- * to finish before generation starts walking the routes -- see the await below.
- */
 const pendingRegistrations: Promise<void>[] = [];
 
 router.register(registerLanguagePlugin);
@@ -113,9 +99,6 @@ router.on("/en/post/", {
 	generate: generateBlogIndexPage,
 	output: outputBlogIndexPage,
 });
-// Every page also has its Markdown at <its path>index.md, written into the
-// directory the page is the index.html of. Each page's <head> announces it,
-// and the edge serves it to a request that asks for text/markdown.
 for (const [path, generate] of [
 	["/index.md", generateIndexMarkdown],
 	["/post/index.md", generateBlogIndexMarkdown],
@@ -135,8 +118,6 @@ pendingRegistrations.push(
 		generate: generateBlogPostPage,
 		output: outputBlogPostPage,
 	}),
-	// The same articles as Markdown, written into the directory the page above
-	// is the index.html of. llms.txt links to these rather than to the pages.
 	router.onChildren(getJapaneseBlogMarkdownChildren, {
 		generate: generateBlogPostMarkdown,
 		output: outputBlogPostMarkdown,
@@ -269,8 +250,6 @@ if (shouldGenerateOGImages) {
 		generate: generateActivityOGImagePage,
 		output: outputOGImagePage,
 	});
-	// Every page's head points og:image at <its path>ogp.png, so every route that
-	// renders a page needs a matching image route here.
 	router.on("/post/ogp.png", {
 		generate: generateBlogIndexOGImagePage,
 		output: outputOGImagePage,
@@ -307,20 +286,6 @@ if (shouldGenerateOGImages) {
 	);
 }
 
-/**
- * The routes registered from a directory listing have to be in place before
- * generation begins.
- *
- * This used to call out() without awaiting them, and only worked by accident:
- * out() walks a live Map iterator, so a route registered while it was already
- * running still got picked up -- as long as the listing resolved before the
- * walk ran out of routes it already knew about. Which routes exist would then
- * depend on how many other routes happened to be registered, and turning the OG
- * images off removes eighty of them.
- *
- * Exits non-zero on failure so a broken generation fails `pnpm build` rather
- * than leaving a half written public/ behind and reporting success.
- */
 try {
 	await Promise.all(pendingRegistrations);
 	await router.out();

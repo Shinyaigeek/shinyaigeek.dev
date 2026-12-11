@@ -34,8 +34,6 @@ export const generateActivityPage: GenerateHandler<Context> = async ({
 		contributionCalendarRepository,
 	);
 
-	// Returns null (with a warning) rather than throwing when GitHub is
-	// unreachable or GITHUB_TOKEN is absent — see the usecase.
 	const calendar =
 		await getContributionCalendarUsecase.getContributionCalendarOrNull();
 
@@ -63,12 +61,6 @@ export const generateActivityPage: GenerateHandler<Context> = async ({
 	);
 };
 
-/**
- * The page's Markdown leaves the contribution calendar out: it is a grid of
- * colored squares, and what it says is a link away on GitHub. The list of pull
- * requests and issues is fetched by the reader's browser, so the page's own
- * markup only ever holds the link to it, which is what this carries too.
- */
 export const generateActivityMarkdown: GenerateHandler<Context> = async ({
 	context,
 }) => {

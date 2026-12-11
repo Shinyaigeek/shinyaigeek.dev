@@ -13,18 +13,6 @@ import { linkItem, markdownSection } from "../markdown/document";
 import { blogPostMarkdown } from "../post/children/markdown/generate";
 import { siteBaseUrl, siteDescription } from "../site-metadata";
 
-/**
- * llms.txt (https://llmstxt.org/): what this site holds, as one Markdown file.
- *
- * The format is fixed by the spec, not chosen here: an H1, a blockquote
- * summarising the site, free prose, then H2 sections whose bodies are lists of
- * `- [name](url): notes`. "Optional" is the one section name with a meaning --
- * it marks what may be dropped when the reader is short on context -- so the
- * headings stay in English in both languages, while the prose does not.
- *
- * Every article links to its .md rather than its page, which is the point of
- * the file: an LLM that follows one gets the article and nothing else.
- */
 export const generateLlmsTxt: GenerateHandler<Context> = async ({
 	context,
 }) => {
@@ -116,15 +104,6 @@ export const generateLlmsTxt: GenerateHandler<Context> = async ({
 	return [preamble(language, lead), ...sections].join("\n");
 };
 
-/**
- * llms-full.txt: the same preamble as llms.txt, then the whole of every
- * article and every fleet, each exactly as its index.md has it.
- *
- * Not part of llms.txt's spec, but the name the convention around it has
- * settled on, for a reader that would rather take the site in one fetch than
- * follow fifteen links. Each document is set off by a thematic break and opens
- * with its own H1 and its Source line, so where one ends is unambiguous.
- */
 export const generateLlmsFullTxt: GenerateHandler<Context> = async ({
 	context,
 }) => {
@@ -155,15 +134,11 @@ const loadContent = async (language: Language) => {
 		throw unwrapErr(blogPostResults);
 	}
 
-	// A fleet with no file in this language simply does not exist on this
-	// language's site, so an empty list here is ordinary rather than an error --
-	// the same reason the sitemap treats a failure to read them as none.
 	const fleetResults = await new GetFleetsUsecase(
 		new FleetRepository(fileIOInfrastructure, filePathInfrastructure),
 	).getFleets(language);
 
 	return {
-		// Newest first: an index that has to be truncated should lose the oldest.
 		blogPosts: unwrapOk(blogPostResults).sort(
 			(a, b) =>
 				publishedAt(b.metadata.publishedAt) -
@@ -173,7 +148,6 @@ const loadContent = async (language: Language) => {
 	};
 };
 
-/** The H1, the blockquote and the prose the spec puts above the sections. */
 const preamble = (language: Language, lead: string) => {
 	const japanese = language === Language.ja;
 
@@ -190,6 +164,5 @@ const preamble = (language: Language, lead: string) => {
 	].join("\n")}\n`;
 };
 
-/** Frontmatter dates are written "2021/12/10", which Date does not take. */
 const publishedAt = (date: string) =>
 	new Date(date.replace(/\//g, "-")).getTime();

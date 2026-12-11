@@ -14,15 +14,10 @@ import { siteBaseUrl } from "../site-metadata";
 import { sitePath } from "../site-path";
 import { fleetDescription } from "./description";
 
-/**
- * A fleet as Markdown, at <its path>index.md: its source, the way an article's
- * is, with the slides separated by thematic breaks.
- */
 export const generateFleetMarkdown: GenerateHandler<Context> = async ({
 	path,
 	context,
 }) => {
-	// "/en/fleets/<slug>/index.md" -> "<slug>"
 	const slug = sitePath(path)
 		.slice(0, -MARKDOWN_SUFFIX.length)
 		.replace(/^\/fleets\//, "");
@@ -41,7 +36,6 @@ export const generateFleetMarkdown: GenerateHandler<Context> = async ({
 	return fleetMarkdown(unwrapOk(fleetResult), context.language);
 };
 
-/** Apart from the route, because llms-full.txt carries every fleet's too. */
 export const fleetMarkdown = (fleet: FleetContent, language: Language) => {
 	const baseUrl = siteBaseUrl(language);
 	const tags = fleet.tags ?? [];

@@ -3,10 +3,6 @@ import type { BlogContent } from "../model/blog/blog.entity";
 import type { Language } from "../model/language/language.entity";
 import { authorProfiles, siteBaseUrl, siteDescription } from "./site-metadata";
 
-// The schema.org descriptions the pages carry in their <head>, for the pages a
-// search engine or an agent has a type for: an article, the site itself and
-// the person writing it.
-
 const author = (language: Language) => ({
 	"@type": "Person",
 	name: "Shinyaigeek",
@@ -14,11 +10,6 @@ const author = (language: Language) => ({
 	sameAs: Object.values(authorProfiles),
 });
 
-/**
- * The frontmatter writes dates as "2021/12/10"; schema.org wants ISO 8601.
- * Throws on anything else, so a malformed date fails the build rather than
- * shipping a datePublished nothing can read.
- */
 export const isoDate = (date: string) => {
 	const match = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(date.trim());
 	if (!match) {

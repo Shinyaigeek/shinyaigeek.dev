@@ -30,9 +30,6 @@ const loadHome = async (language: Language) => {
 	const fileIOInfrastructure = new NodeFileIOInfrastructure();
 	const filePathInfrastructure = new NodeFilePathImplementation();
 
-	// Experience and OSS also drive the profile page; the home page shows the
-	// most recent slice of each so a first-time visitor sees them without
-	// having to navigate. Already sorted (ongoing roles first) by the repository.
 	const workExperiencesResult = await new GetWorkExperiencesUsecase(
 		new WorkExperienceRepository(fileIOInfrastructure, filePathInfrastructure),
 	).getWorkExperiences(language);
@@ -92,8 +89,6 @@ export const generateIndexMarkdown: GenerateHandler<Context> = async ({
 			source: `${baseUrl}/`,
 		}) +
 		[
-			// The header's navigation, which on the page is how a reader gets to the
-			// rest of the site.
 			markdownSection("Pages", [
 				linkItem(
 					japanese ? "プロフィール" : "Profile",

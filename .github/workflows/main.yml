@@ -1,8 +1,5 @@
 name: CI and deploy on main
 
-# One pipeline, so nothing ships from a commit CI has not passed. The deploys
-# used to be separate workflows on the same push and ran alongside CI, not
-# after it.
 on:
     push:
         branches:
@@ -24,11 +21,6 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   fetch-depth: 0
-            # The worker is the only deploy that is not a plain copy of the
-            # build, and every redeploy creates a new Cloudflare version, so it
-            # only goes out when something it is built from changed. A push
-            # whose `before` is not in the history (a new branch, a force push)
-            # deploys it rather than guessing.
             - id: diff
               env:
                   BEFORE: ${{ github.event.before }}

@@ -39,9 +39,6 @@ const COPY = {
 		greeting: "Hi 👋 I'm",
 		tagline:
 			"アプリケーションの信頼性と品質を軸に、AI エージェントがソフトウェアを作り、確かめ、直し続ける工場を作っています。人間はループの中ではなく上に立ち、計測・検証ハーネス・ガードレールが品質を守りながらループを回す。その基盤づくりが仕事です。",
-		// CTA labels stay English in both locales — they match the "Contact Me"
-		// already used on the profile card, and the Japanese renderings read
-		// clunky next to an English hero.
 		profile: "View Profile",
 		contact: "Contact Me",
 	},

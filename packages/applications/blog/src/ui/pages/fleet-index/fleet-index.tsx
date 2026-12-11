@@ -48,7 +48,6 @@ const COPY = {
 	}
 >;
 
-/** Frontmatter dates come as "2024-01-15" or "2024/01/15"; both sort as text. */
 const newestFirst = (a: FleetContent, b: FleetContent) =>
 	b.publishedAt
 		.replace(/\//g, "-")

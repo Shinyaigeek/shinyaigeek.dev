@@ -24,16 +24,6 @@ export const OGImageTemplate: FunctionComponent<Props> = ({
 			overflow: "hidden",
 		}}
 	>
-		{/*
-		 * There used to be two more layers here: a wash of three amber
-		 * radial-gradients, and a 60px grid overlay. satori 0.0.43 quietly dropped
-		 * both, so nobody ever saw them; when satori 0.29 started rendering them as
-		 * written, the flatter look they had replaced turned out to be the one we
-		 * wanted, so they are gone for real now. The base linear-gradient below the
-		 * content is deliberately kept.
-		 */}
-
-		{/* Title container */}
 		<div
 			style={{
 				display: "flex",
@@ -47,7 +37,6 @@ export const OGImageTemplate: FunctionComponent<Props> = ({
 				zIndex: 10,
 			}}
 		>
-			{/* Main title */}
 			<div
 				style={{
 					fontSize: "96px",
@@ -68,7 +57,6 @@ export const OGImageTemplate: FunctionComponent<Props> = ({
 				{title}
 			</div>
 
-			{/* Accent bar */}
 			<div
 				style={{
 					display: "flex",
@@ -82,14 +70,12 @@ export const OGImageTemplate: FunctionComponent<Props> = ({
 				}}
 			/>
 
-			{/* Website name with yellow accent */}
 			<div
 				style={{
 					position: "relative",
 					display: "flex",
 				}}
 			>
-				{/* Glow background for text */}
 				<div
 					style={{
 						position: "absolute",
@@ -120,7 +106,6 @@ export const OGImageTemplate: FunctionComponent<Props> = ({
 				>
 					SHINYAIGEEK.DEV
 				</div>
-				{/* Main text */}
 				<div
 					style={{
 						position: "relative",
@@ -142,7 +127,6 @@ export const OGImageTemplate: FunctionComponent<Props> = ({
 			</div>
 		</div>
 
-		{/* Logo container with yellow accent */}
 		<div
 			style={{
 				position: "absolute",
@@ -172,7 +156,6 @@ export const OGImageTemplate: FunctionComponent<Props> = ({
 			/>
 		</div>
 
-		{/* Decorative elements with yellow theme */}
 		<div
 			style={{
 				position: "absolute",
@@ -200,7 +183,6 @@ export const OGImageTemplate: FunctionComponent<Props> = ({
 			}}
 		/>
 
-		{/* Additional yellow accent element */}
 		<div
 			style={{
 				position: "absolute",

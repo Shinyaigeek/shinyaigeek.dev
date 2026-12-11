@@ -79,7 +79,6 @@ export const Education: FunctionComponent<Props> = ({
 						)}
 						<details>
 							<summary>detail</summary>
-							{/* The markdown is authored in this repo, rendered at build time. */}
 							<div dangerouslySetInnerHTML={{ __html: education.body }} />
 						</details>
 					</li>

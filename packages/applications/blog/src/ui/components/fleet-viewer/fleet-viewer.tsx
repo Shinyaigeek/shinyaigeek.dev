@@ -85,12 +85,8 @@ export const FleetViewer: FunctionComponent<Props> = ({ fleet, language }) => {
 						key={index}
 						className={`${body} ${readable} ${slide}`}
 						data-fleet-slide
-						// past / current / future rather than a class: the client sets it,
-						// and a hashed CSS Modules name is not something it can rebuild.
-						// No id either, which would make #slide-3 scroll the page to it.
 						data-state={index === 0 ? "current" : "future"}
 						aria-hidden={index === 0 ? undefined : "true"}
-						// Slide HTML is rendered from in-repo markdown at build time.
 						dangerouslySetInnerHTML={{ __html: slideContent.content }}
 					/>
 				))}
@@ -123,7 +119,6 @@ export const FleetViewer: FunctionComponent<Props> = ({ fleet, language }) => {
 					))}
 				</ol>
 
-				{/* Announced on change so the position is not sighted-only. */}
 				<span className={counter} data-fleet-indicator aria-live="polite">
 					{`1 / ${total}`}
 				</span>
@@ -138,7 +133,6 @@ export const FleetViewer: FunctionComponent<Props> = ({ fleet, language }) => {
 					<Arrow direction="right" />
 				</button>
 
-				{/* Shown by the client only where the Fullscreen API exists. */}
 				<button
 					type="button"
 					className={`${navButton} ${fullscreenButton}`}

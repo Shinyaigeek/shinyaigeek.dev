@@ -8,16 +8,10 @@ import type {
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 
-/**
- * Remark plugin to transform footnotes with "ref" prefix into reference citations
- * with enhanced metadata parsing and styling
- */
 export const remarkReferences: Plugin = () => {
 	return (tree) => {
-		// Transform footnote references with "ref" prefix
 		visit(tree, "footnoteReference", (node: FootnoteReference) => {
 			if (node.identifier.startsWith("ref")) {
-				// Add custom class for styling
 				(node as FootnoteReference & { data?: Record<string, unknown> }).data =
 					{
 						...node.data,
@@ -29,13 +23,10 @@ export const remarkReferences: Plugin = () => {
 			}
 		});
 
-		// Transform footnote definitions with "ref" prefix
 		visit(tree, "footnoteDefinition", (node: FootnoteDefinition) => {
 			if (node.identifier.startsWith("ref")) {
-				// Parse reference metadata from content
 				const metadata = parseReferenceMetadata(node);
 
-				// Add custom class and metadata for styling
 				(node as FootnoteDefinition & { data?: Record<string, unknown> }).data =
 					{
 						...node.data,
@@ -58,15 +49,11 @@ interface ReferenceMetadata {
 	accessDate?: string;
 }
 
-/**
- * Parse reference metadata from footnote definition content
- */
 function parseReferenceMetadata(node: FootnoteDefinition): ReferenceMetadata {
 	let title = "";
 	let url: string | undefined;
 	let accessDate: string | undefined;
 
-	// Extract text content from the footnote definition
 	const extractTextFromNodes = (nodes: RootContent[]): string => {
 		return nodes
 			.map((child) => {
@@ -74,7 +61,6 @@ function parseReferenceMetadata(node: FootnoteDefinition): ReferenceMetadata {
 					return child.value;
 				}
 				if (child.type === "link") {
-					// Store URL and return link text
 					url = child.url;
 					return extractTextFromNodes(child.children);
 				}
@@ -86,7 +72,6 @@ function parseReferenceMetadata(node: FootnoteDefinition): ReferenceMetadata {
 			.join("");
 	};
 
-	// Find paragraph content
 	const paragraphNode = node.children.find(
 		(child): child is Paragraph => child.type === "paragraph",
 	);
@@ -97,7 +82,6 @@ function parseReferenceMetadata(node: FootnoteDefinition): ReferenceMetadata {
 			.map((line) => line.trim())
 			.filter((line) => line);
 
-		// First non-URL line is the title
 		for (const line of lines) {
 			if (!title && line && !line.startsWith("http")) {
 				title = line;
@@ -105,7 +89,6 @@ function parseReferenceMetadata(node: FootnoteDefinition): ReferenceMetadata {
 				line.includes("アクセス日") ||
 				line.toLowerCase().includes("accessed")
 			) {
-				// Extract access date
 				const match = line.match(/[:：]\s*(.+)/);
 				if (match) {
 					accessDate = match[1].trim();
@@ -113,7 +96,6 @@ function parseReferenceMetadata(node: FootnoteDefinition): ReferenceMetadata {
 			}
 		}
 
-		// Also check for URL in link nodes
 		visit(paragraphNode, "link", (linkNode: Link) => {
 			if (!url) {
 				url = linkNode.url;

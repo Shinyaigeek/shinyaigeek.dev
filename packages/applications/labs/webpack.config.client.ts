@@ -9,12 +9,9 @@ const config: webpack.Configuration = merge(
 		entry: {
 			client: "./src/client/index.ts",
 		},
-		// `pnpm build` is a production build; webpack warns when mode is unset.
 		mode: "production",
 		output: {
 			filename: "[name].[contenthash].js",
-			// Straight into the deployed tree, so the SSG can write the HTML that
-			// links to it around it rather than a later copy step having to.
 			path: LABS_ASSETS_DIRECTORY,
 		},
 		module: {

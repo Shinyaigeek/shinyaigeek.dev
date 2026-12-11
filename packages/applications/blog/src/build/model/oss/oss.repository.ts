@@ -63,7 +63,6 @@ export class OSSRepository {
 				`${language}.mdx`,
 			);
 
-			// Check if the language-specific file exists
 			try {
 				await this.fileIOInfrastructure.readFile(mdPath);
 				const result = await this.getOSSProject(projectDir, language);
@@ -80,8 +79,6 @@ export class OSSRepository {
 			return createErr(new AggregateError(errors));
 		}
 
-		// Sort: creator projects first, then contributions; within each group by
-		// stars descending (projects without a star count come last).
 		const kindOrder = { creator: 0, contributor: 1 };
 		projects.sort((a, b) => {
 			const kindDiff = kindOrder[a.metadata.kind] - kindOrder[b.metadata.kind];

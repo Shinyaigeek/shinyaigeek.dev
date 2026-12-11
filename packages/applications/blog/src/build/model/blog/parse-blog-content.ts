@@ -12,7 +12,6 @@ import { extractBlogMetadata } from "./extract-blog-metadata";
 interface ParseBlogContentResult {
 	metadata: BlogMetadata;
 	body: string;
-	/** The frontmatter-stripped source, for the Markdown the site also serves. */
 	markdown: string;
 }
 
@@ -46,16 +45,6 @@ export const parseBlogContent: (
 
 type Headings = NonNullable<BlogMetadata["headings"]>;
 
-/**
- * Gives every heading an id and records it for the table of contents.
- *
- * The two used to be separate steps: this walk set the ids, then the stringified
- * HTML was matched with a regular expression to read them back out. That handed
- * the table of contents each heading's inner *markup*, which the component
- * renders as text -- a heading like "About `--format` option" listed itself with
- * the <code> tags spelled out. Reading the text off the node we are already
- * standing on is both one pass and the content the component actually wants.
- */
 const collectHeadings =
 	(headings: Headings): Plugin<[], Root> =>
 	() =>
@@ -74,7 +63,6 @@ const collectHeadings =
 		}
 	};
 
-/** The visible text of a node, with any inline markup dropped. */
 const textContent = (node: Nodes): string => {
 	let text = "";
 	visit(node, "text", (textNode) => {

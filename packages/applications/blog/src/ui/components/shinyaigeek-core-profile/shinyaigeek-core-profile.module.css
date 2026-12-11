@@ -258,8 +258,6 @@
     color: inherit;
 }
 
-/* Hover-only, same as the landing hero: always-on offsets read as broken
-   font rendering rather than as an effect. */
 .glitch::after,
 .glitch::before {
     display: flex;

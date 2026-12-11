@@ -10,7 +10,6 @@ describe("absoluteAssetUrls", () => {
 		);
 	});
 
-	// The two 2021 articles reach the same directory this way instead.
 	test("rewrites an asset link written relative to the article source", () => {
 		expect(absoluteAssetUrls("![a](../../../assets/x/y.png)", baseUrl)).toBe(
 			"![a](https://ja.shinyaigeek.dev/assets/x/y.png)",
@@ -33,8 +32,6 @@ describe("absoluteAssetUrls", () => {
 		expect(absoluteAssetUrls(already, baseUrl)).toBe(already);
 	});
 
-	// The articles are full of ordinary outbound links, and "assets" is an
-	// unremarkable enough path segment to appear in one.
 	test("leaves a link to another site's assets alone", () => {
 		const outbound = "[docs](https://example.com/docs/assets/guide)";
 		expect(absoluteAssetUrls(outbound, baseUrl)).toBe(outbound);

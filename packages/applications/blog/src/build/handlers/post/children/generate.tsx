@@ -24,7 +24,6 @@ export const generateBlogPostPage: GenerateHandler<Context> = async ({
 	);
 	const getblogPostsUsecase = new GetBlogPostUsecase(blogRepository);
 	const language = context.language;
-	// The route carries the "/en" prefix; the article underneath it does not.
 	const articlePath = sitePath(path);
 	const blogPostResults = await getblogPostsUsecase.getBlogPost(
 		articlePath,
@@ -47,9 +46,6 @@ export const generateBlogPostPage: GenerateHandler<Context> = async ({
 			jsonLd={blogPostingJsonLd(blogPost, language)}
 			builtAssets={context.builtAssets}
 		>
-			{/* currentPath drives the language switcher, so it has to be this
-			    article rather than "/" -- otherwise switching language from an
-			    article dropped the reader on the other language's home page. */}
 			<Layout language={language} page="post" currentPath={`${articlePath}/`}>
 				<Post
 					title={blogPost.metadata.title}

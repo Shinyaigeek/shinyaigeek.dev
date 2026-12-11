@@ -12,11 +12,6 @@ import { Language } from "../language/language.entity";
 import { FleetContent } from "./fleet.entity";
 import { parseFleetContent } from "./parse-fleet-content";
 
-/**
- * Fleets are authored per language, the same way articles are: src/fleets/public
- * for Japanese and src/fleets/en for English. A fleet with no file in the
- * English directory simply does not exist on the English site.
- */
 const fleetDirectory = (language: Language) =>
 	language === Language.ja ? "src/fleets/public" : "src/fleets/en";
 
@@ -100,7 +95,6 @@ export class FleetRepository {
 					),
 			);
 		} catch {
-			// Directory doesn't exist, return empty array
 			return createOk([]);
 		}
 	}

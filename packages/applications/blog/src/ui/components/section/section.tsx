@@ -10,11 +10,9 @@ import {
 } from "./section.module.css";
 
 interface Props {
-	/** Small uppercase label above the heading. */
 	eyebrow?: string;
 	title: string;
 	description?: string;
-	/** Optional "see all" style link rendered on the right of the heading row. */
 	action?: {
 		href: string;
 		label: string;

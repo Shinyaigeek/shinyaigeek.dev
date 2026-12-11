@@ -1,8 +1,3 @@
-/*
- * The glitch effect is duplicated from shinyaigeek-core-profile on purpose:
- * that component stays the compact, centred "author card" reused at the foot
- * of every post, while this one is the wide, left-aligned landing hero.
- */
 @keyframes heroNoiseA {
     0% { clip-path: inset(12% 0 72% 0); }
     12% { clip-path: inset(64% 0 18% 0); }
@@ -85,11 +80,6 @@
     color: inherit;
 }
 
-/*
- * Chromatic-aberration slices. Left permanently on, the offset copies just
- * read as broken font rendering, so the effect only runs on hover/focus —
- * the playfulness stays, discoverable rather than shouted.
- */
 .glitch::before,
 .glitch::after {
     content: attr(data-text);
@@ -97,8 +87,6 @@
     top: 0;
     left: 0;
     width: 100%;
-    /* No background: the slices overlay the real text, so the hero glow
-       behind stays visible instead of being punched out by a solid rect. */
     color: var(--theme-color);
     overflow: hidden;
     white-space: nowrap;
@@ -238,7 +226,6 @@
     object-fit: contain;
 }
 
-/* The GitHub mark ships black, so it needs inverting on dark surfaces. */
 @media (prefers-color-scheme: dark) {
     .socialInvertOnDark img {
         filter: brightness(0) invert(1);

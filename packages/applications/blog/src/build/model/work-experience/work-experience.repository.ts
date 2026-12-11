@@ -12,14 +12,6 @@ import type { Language } from "../language/language.entity";
 import { parseWorkExperienceContent } from "./parse-work-experience-content";
 import { WorkExperience } from "./work-experience.entity";
 
-/**
- * How central a role is, used to order concurrent experiences.
- *
- * `position` is free-form text authored in the markdown front matter, so
- * anything unrecognised lands between full-time and internships and the sort
- * falls through to the start date. The ja and en front matter use the same
- * `position` values, which keeps both locales in the same order.
- */
 const employmentRank = (position?: string): number => {
 	const normalized = position?.toLowerCase() ?? "";
 
@@ -72,7 +64,6 @@ export class WorkExperienceRepository {
 	public async getAllWorkExperiences(
 		language: Language,
 	): Promise<Result<WorkExperience[], Error>> {
-		// Get all company directories
 		const workExperienceDir = this.filePathInfrastructure.resolve(
 			process.cwd(),
 			"src/profile/working-experience",
@@ -81,7 +72,6 @@ export class WorkExperienceRepository {
 		const companyDirs =
 			await this.fileIOInfrastructure.readDirectory(workExperienceDir);
 
-		// Filter out non-directory entries and get work experiences
 		const experiences: WorkExperience[] = [];
 		const errors: Error[] = [];
 
@@ -92,7 +82,6 @@ export class WorkExperienceRepository {
 				`${language}.mdx`,
 			);
 
-			// Check if the language-specific file exists
 			try {
 				await this.fileIOInfrastructure.readFile(mdPath);
 				const result = await this.getWorkExperience(companyDir, language);
@@ -109,11 +98,6 @@ export class WorkExperienceRepository {
 			return createErr(new AggregateError(errors));
 		}
 
-		// Sort by endDate descending (ongoing experiences first). Roles that run
-		// concurrently — same endDate, or both ongoing — are then ordered by how
-		// central the role is, so a full-time job leads the side contracts it
-		// overlaps with rather than losing to whichever started most recently.
-		// Only after that does startDate descending decide.
 		experiences.sort((a, b) => {
 			const endA = a.metadata.endDate
 				? toTime(a.metadata.endDate)

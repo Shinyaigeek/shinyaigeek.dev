@@ -4,15 +4,9 @@ import rehypeHighlight from "rehype-highlight";
 import { renderMdx } from "../../content/render-mdx";
 import type { FleetMetadata, FleetSlide } from "./fleet.entity";
 
-/** A line of only dashes separates one slide from the next. */
 const SLIDE_SEPARATOR = /^\s*---\s*$/;
 const FENCE = /^\s*(`{3,}|~{3,})/;
 
-/**
- * Splits a fleet's body into its slides' source, on separator lines outside
- * fenced code -- a slide that shows YAML frontmatter has `---` lines of its
- * own, and splitting there would cut the example in half.
- */
 const splitSlides = (body: string): string[] => {
 	const slides: string[][] = [[]];
 	let fence: string | null = null;

@@ -20,10 +20,9 @@ export interface OSSProjectMetadata {
 export class OSSProject {
 	constructor(
 		public readonly metadata: OSSProjectMetadata,
-		public readonly body: string, // HTML content after markdown parsing
+		public readonly body: string,
 		public readonly language: Language,
 		public readonly slug: string,
-		/** The source `body` was rendered from, for the profile's Markdown. */
 		public readonly markdown: string,
 	) {}
 }

@@ -7,8 +7,6 @@
     margin: 0;
 }
 
-/* ---- external contributions list ------------------------------------- */
-
 .list {
     list-style: none;
     margin: 0;
@@ -51,12 +49,6 @@
     color: var(--text-muted);
 }
 
-/*
- * The list is filled in by GitHubActivityManager (src/client/main.tsx) after a
- * client-side call to the GitHub search API. Without JavaScript — or when the
- * unauthenticated rate limit is hit — the fallback stays visible and points at
- * the same data on GitHub, so the page is never a dead end.
- */
 .fallbackLink {
     font-weight: 600;
 }

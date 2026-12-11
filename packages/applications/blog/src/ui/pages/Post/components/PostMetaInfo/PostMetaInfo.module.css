@@ -1,4 +1,3 @@
-/* Width matches .postContent so the title and the prose share one left edge. */
 .postMetaInfoContainer {
     width: min(100% - 2rem, 46rem);
     margin: 0 auto 2.5rem;

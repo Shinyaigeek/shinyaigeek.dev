@@ -227,7 +227,8 @@ what `corepack enable pnpm` in the workflows picks up.
 
 ### Supply-chain settings
 
-All of these are in `pnpm-workspace.yaml`, each with the reasoning inline. The
+All of these are in `pnpm-workspace.yaml`. The file carries no comments, so the
+reasoning is here. The
 two worth knowing before an install surprises you:
 
 - **`minimumReleaseAge: 10080`** quarantines anything published in the last week,
@@ -269,6 +270,22 @@ and does not need to.
 when `node_modules` has drifted from the lockfile, with
 `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`. Editing a dependency in a package.json and
 running a script before installing is the usual way to meet it.
+
+The rest of the file closes smaller gaps:
+
+| setting | why |
+| --- | --- |
+| `minimumReleaseAgeStrict: true` | an immature pick aborts the install instead of quietly excluding itself |
+| `minimumReleaseAgeIgnoreMissingTime: false` | a package the registry reports no publish time for has no maturity, so it does not install |
+| `trustLockfile: false` | every lockfile entry is re-checked against both policies on each install, rather than trusting whoever resolved it |
+| `blockExoticSubdeps: true` | a transitive manifest cannot bring in a git, http or file spec |
+| `verifyStoreIntegrity`, `strictStorePkgContentCheck` | both default to on; named so a stray global config cannot turn them off |
+
+`minimumReleaseAgeExclude` currently holds `wrangler@4.171.0`,
+`miniflare@5.20261201.0-beta` and `@cloudflare/workers-utils@0.61.0`. wrangler
+4.171.0 is the first release whose miniflare carries ws 8.23
+(GHSA-37g9-w4hg-h9qr), and it was taken three hours short of its week. All
+three were published on 2026-12-03, so the entries can be deleted.
 
 `pnpm audit` runs in `.github/workflows/audit.yml` (on PRs, on main and daily)
 and as the last step of `pnpm run ci`, failing on any advisory at or above
@@ -359,7 +376,40 @@ under tsx for the same reason, and import those configs directly.
 
 ## Code Quality
 
-**oxlint** (`.oxlintrc.json`) runs the correctness, suspicious and perf categories with the typescript, unicorn, oxc, react and import plugins. A few rules are disabled with the reason recorded inline. To suppress a single site use `// oxlint-disable-next-line <rule> -- why`, and always give the reason — keep it on one line, or the directive applies to the comment instead of the code.
+**oxlint** (`.oxlintrc.json`) runs the correctness, suspicious and perf categories with the typescript, unicorn, oxc, react and import plugins. These rules are off:
+
+| rule | why |
+| --- | --- |
+| `react/react-in-jsx-scope` | every package compiles JSX with the automatic runtime |
+| `import/no-unassigned-import` | stylesheets are imported for their side effects |
+| `no-underscore-dangle` | `_foo` marks an argument that must be declared but is unused, which is what tsconfig's `noUnusedParameters` expects |
+| `no-await-in-loop` | the build steps read and parse content files in sequence on purpose |
+| `unicorn/no-array-sort` | every call site sorts an array it just created, so the mutation is not observable |
+| `react/no-array-index-key`, in `*.stories.tsx` only | index keys are fine in statically rendered markup that never reorders |
+
+To suppress a single site use `// oxlint-disable-next-line <rule> -- why`, and always give the reason — keep it on one line, or the directive applies to the comment instead of the code.
+
+**Comments are banned** in every file the repo owns, and `pnpm lint` enforces it
+in two halves. What a comment would have said goes into a name, a type, a test
+or this file. `pnpm lint:fix` deletes them.
+
+- **JS and TS** are checked by `local/no-comments`, an oxlint JS plugin in
+  `oxlint/no-comments.mjs`. Its fix may need a second run when several comments
+  sit on adjacent lines. Instructions to a tool survive, listed in
+  `TOOL_DIRECTIVES` there: `oxlint-disable` and `oxlint-enable`,
+  `@ts-expect-error` / `@ts-ignore` / `@ts-nocheck`, `/// <reference>`,
+  `#__PURE__`, webpack magic comments and `@vitest-environment`. The reason
+  after `--` in an oxlint directive is the one place prose is still allowed.
+- **CSS, JSON, YAML and shell** are checked by
+  `oxlint/no-comments-outside-oxlint.mjs`, a script with one scanner and a table
+  of the four syntaxes. It reads every file git tracks or would track. It keeps
+  a shebang, a `# shellcheck` directive, and the `# v1.2.3` after a pinned
+  action's SHA, which is what tells Dependabot and a reader which release the
+  SHA is. It does not look inside a YAML block scalar or a heredoc, so a `#`
+  line in a workflow's `run: |` script is not caught.
+
+`wrangler.toml`, `ops/h2o.conf`, `.gitignore`, the MDX content and the HTML
+under `src/assets/` are not checked.
 
 **oxfmt** (`.oxfmtrc.json`) formats JS/TS with tabs, an 80 column target and double quotes. It deliberately skips:
 

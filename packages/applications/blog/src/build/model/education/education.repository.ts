@@ -48,7 +48,6 @@ export class EducationRepository {
 	public async getAllEducations(
 		language: Language,
 	): Promise<Result<Education[], Error>> {
-		// Get all institution directories
 		const educationDir = this.filePathInfrastructure.resolve(
 			process.cwd(),
 			"src/profile/education",
@@ -57,7 +56,6 @@ export class EducationRepository {
 		const institutionDirs =
 			await this.fileIOInfrastructure.readDirectory(educationDir);
 
-		// Filter out non-directory entries and get educations
 		const educations: Education[] = [];
 		const errors: Error[] = [];
 
@@ -68,7 +66,6 @@ export class EducationRepository {
 				`${language}.mdx`,
 			);
 
-			// Check if the language-specific file exists
 			try {
 				await this.fileIOInfrastructure.readFile(mdPath);
 				const result = await this.getEducation(institutionDir, language);
@@ -85,7 +82,6 @@ export class EducationRepository {
 			return createErr(new AggregateError(errors));
 		}
 
-		// Sort by startDate descending (most recent first)
 		educations.sort((a, b) => {
 			const dateA = new Date(a.metadata.startDate.replace("/", "-"));
 			const dateB = new Date(b.metadata.startDate.replace("/", "-"));

@@ -13,25 +13,10 @@ export const assets = isProd
 
 interface SiteHeadProps {
 	title: string;
-	/**
-	 * The page's own path, with a leading and trailing slash. It becomes og:url
-	 * and, since every page renders its card alongside itself, the og:image URL
-	 * too -- so a path that does not match the route leaves both pointing at the
-	 * wrong page (or at a 404).
-	 */
 	path: string;
 	language: "en" | "ja";
 	description: string;
-	/**
-	 * Whether this page is also published as Markdown, at <its path>index.md.
-	 *
-	 * Every page is. It stays a flag, off by default, so that a page added
-	 * without a Markdown route does not announce a 404. The href is derived from
-	 * `path` rather than passed in, for the same reason og:image is: the two can
-	 * then never name different pages.
-	 */
 	markdown?: boolean;
-	/** The page's schema.org description of itself, on the pages that have one. */
 	jsonLd?: JsonLd;
 	builtAssets: {
 		javascript: string;
@@ -65,7 +50,6 @@ const SiteHead: FunctionComponent<SiteHeadProps> = ({
 			<meta property="og:locale" content={locale} />
 			<meta name="description" content={description} />
 			<meta property="og:description" content={description} />
-			{/* og:url has to be absolute; crawlers do not resolve a relative one. */}
 			<meta property="og:url" content={`${origin}${path}`} />
 			<meta name="twitter:site" content="@shinyaigeek" />
 			<meta property="og:type" content="website" />
@@ -100,8 +84,6 @@ const SiteHead: FunctionComponent<SiteHeadProps> = ({
 				title="shinyaigeek.dev"
 				href="/rss.xml"
 			/>
-			{/* Root relative like the feed above: each language is its own host,
-			    so there is nothing else this could resolve to. */}
 			{markdown && (
 				<link rel="alternate" type="text/markdown" href={`${path}index.md`} />
 			)}

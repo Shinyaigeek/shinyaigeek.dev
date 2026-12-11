@@ -3,16 +3,12 @@ import { image, monogram, small, tile } from "./company-logo.module.css";
 
 interface Props {
 	company: string;
-	/** A file under `src/assets/static/companies/`. */
 	logo?: string;
 	size?: "small" | "medium";
 }
 
 const LEGAL_FORM = /^株式会社\s*/;
 
-/**
- * Decorative in both forms: the company's name is always the text next to it.
- */
 export const CompanyLogo: FunctionComponent<Props> = ({
 	company,
 	logo,

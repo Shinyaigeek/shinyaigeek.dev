@@ -5,19 +5,8 @@ import path from "node:path";
 import { LIVE_RELOAD_ENDPOINT, injectLiveReload } from "./live-reload.ts";
 import { contentTypeOf, isHtml } from "./mime.ts";
 
-/**
- * A directory served under a path prefix, the way h2o's `file.dir` entries are.
- *
- * The blog needs this because its generated tree is not a single servable
- * directory: pages land in public/ja and public/en while the bundles land in
- * public/assets, and production stitches those together per host. Serving
- * public/ as one root instead -- which is what `rspack serve` did -- puts the
- * site at /ja/, where every root-absolute link in it 404s.
- */
 export interface Mount {
-	/** Path prefix, leading slash, no trailing slash except for the root "/". */
 	prefix: string;
-	/** Absolute path of the directory to serve under that prefix. */
 	directory: string;
 }
 
@@ -28,7 +17,6 @@ export interface DevServerOptions {
 
 export interface DevServer {
 	url: string;
-	/** Tells every open page to reload. */
 	reload: () => void;
 	close: () => Promise<void>;
 }
@@ -41,10 +29,6 @@ const NO_STORE = {
 	"Cache-Control": "no-store, must-revalidate",
 } as const;
 
-/**
- * Longest prefix first, so a "/assets" mount is consulted before the "/" one
- * regardless of the order they were declared in.
- */
 const byPrefixLength = (a: Mount, b: Mount) =>
 	b.prefix.length - a.prefix.length;
 
@@ -77,9 +61,6 @@ const resolveWithin = async (
 	rest: string,
 	pathnameEndsWithSlash: boolean,
 ): Promise<Resolution> => {
-	// `rest` always starts with "/", so "." + rest keeps this relative to the
-	// mount and any "..", however it was encoded, resolves before the check
-	// below rather than after the file has already been read.
 	const target = path.resolve(directory, `.${rest}`);
 	if (target !== directory && !target.startsWith(directory + path.sep)) {
 		return { kind: "missing" };
@@ -92,10 +73,6 @@ const resolveWithin = async (
 	}
 
 	if (stats?.isDirectory()) {
-		// h2o redirects a directory request that is missing its trailing slash,
-		// and quietly serving the index instead would hide that here. The blog's
-		// links and labs' speculation rules are both written against the
-		// trailing-slash form, so dev has to hold them to it too.
 		if (!pathnameEndsWithSlash) {
 			return { kind: "directory-redirect" };
 		}
@@ -204,8 +181,6 @@ export const startDevServer = async ({
 			return;
 		}
 
-		// HTML is read rather than streamed because the live-reload snippet has to
-		// go into it; everything else goes out as-is.
 		if (isHtml(resolution.filePath)) {
 			sendHtml(response, 200, await fs.readFile(resolution.filePath, "utf-8"));
 			return;
@@ -220,8 +195,6 @@ export const startDevServer = async ({
 		response.end(request.method === "HEAD" ? undefined : body);
 	});
 
-	// Keeps idle connections from being reaped as merely slow. Unreffed so it is
-	// never the reason the process stays up.
 	const heartbeat = setInterval(() => {
 		for (const client of liveReloadClients) {
 			client.write(": ping\n\n");
@@ -231,8 +204,6 @@ export const startDevServer = async ({
 
 	await new Promise<void>((resolve, reject) => {
 		server.once("error", (error: NodeJS.ErrnoException) => {
-			// By far the most common way this fails, and a stack trace says nothing
-			// useful about it -- what is wanted is the port and the way out.
 			reject(
 				error.code === "EADDRINUSE"
 					? new Error(

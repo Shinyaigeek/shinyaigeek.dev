@@ -68,11 +68,6 @@ const COPY = {
 	},
 } as const;
 
-/**
- * Month labels sit above the first week whose Sunday starts a new month, which
- * is how GitHub places them. Weeks that would collide with the previous label
- * are skipped so short months don't overprint each other.
- */
 const buildMonthLabels = (
 	weeks: ContributionCalendarType["weeks"],
 ): { x: number; label: string }[] => {
@@ -131,8 +126,6 @@ export const ContributionCalendar: FunctionComponent<Props> = ({
 						</text>
 					))}
 
-					{/* Mon / Wed / Fri only, matching GitHub — labelling every row
-					    crowds the 11px cells. */}
 					{[1, 3, 5].map((dayIndex) => (
 						<text
 							key={dayIndex}

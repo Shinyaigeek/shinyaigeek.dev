@@ -7,19 +7,6 @@ import { Language } from "../../../model/language/language.entity";
 import { MARKDOWN_SUFFIX } from "../../post/getBlogChildren/getBlogChildren";
 import { languagePrefix } from "../../site-path";
 
-/**
- * A route for every fleet in a language.
- *
- * `suffix` is whatever hangs off the fleet's own path -- "/" for the page
- * itself, "/ogp.png" for its OG image, "/index.md" for its Markdown -- so those
- * route sets stay derived from one list instead of copies that can drift apart.
- *
- * These used to swallow every failure and return [], so a fleet with broken
- * frontmatter just vanished from the build with nothing said. A missing
- * directory is still fine -- the repository reports that as an empty list, which
- * is what a language with no fleets yet looks like -- but a fleet that fails to
- * parse now stops the build.
- */
 export const fleetChildren = async (
 	language: Language,
 	suffix: "/" | "/ogp.png" | typeof MARKDOWN_SUFFIX,

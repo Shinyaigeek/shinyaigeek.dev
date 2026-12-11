@@ -25,7 +25,6 @@ const CONTRIBUTION_QUERY = `
 	}
 `;
 
-/** GitHub's contributionLevel enum, in ascending order. */
 const LEVEL_BY_NAME: Record<string, number> = {
 	NONE: 0,
 	FIRST_QUARTILE: 1,
@@ -54,14 +53,6 @@ interface GraphQLResponse {
 	errors?: { message: string }[];
 }
 
-/**
- * Reads the contribution calendar from GitHub's GraphQL API at build time.
- *
- * The GraphQL API requires authentication even for public data, so this needs
- * GITHUB_TOKEN in the environment. Every failure path returns an Err rather
- * than throwing: the calendar is a decoration on one page, and a missing token
- * or a GitHub outage must not be able to fail the whole site build.
- */
 export class ContributionCalendarRepository {
 	constructor(
 		private readonly login: string,
@@ -86,7 +77,6 @@ export class ContributionCalendarRepository {
 				headers: {
 					Authorization: `bearer ${this.token}`,
 					"Content-Type": "application/json",
-					// GitHub rejects API requests without a User-Agent.
 					"User-Agent": "shinyaigeek.dev-build",
 				},
 				body: JSON.stringify({

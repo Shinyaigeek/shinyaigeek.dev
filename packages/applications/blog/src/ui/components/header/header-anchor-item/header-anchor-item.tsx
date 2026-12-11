@@ -14,7 +14,6 @@ export const HeaderAnchorItem: FunctionComponent<Props> = function ({
 }) {
 	return (
 		<div className={isActive ? `${anchor} ${active}` : anchor}>
-			{/* The styling alone does not tell a screen reader which page it is on. */}
 			<a
 				href={href}
 				className="link2Home"

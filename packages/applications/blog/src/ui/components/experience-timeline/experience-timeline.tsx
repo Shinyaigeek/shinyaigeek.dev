@@ -20,7 +20,6 @@ import {
 interface Props {
 	language: "ja" | "en";
 	workExperiences: WorkExperience[];
-	/** Show related links (talks, articles) under each role. */
 	showEntries?: boolean;
 }
 

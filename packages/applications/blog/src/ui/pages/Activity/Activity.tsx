@@ -6,9 +6,7 @@ import { calendarUnavailable, state } from "./Activity.module.css";
 
 interface Props {
 	language: "ja" | "en";
-	/** null when the build could not reach GitHub; the page still renders. */
 	calendar: ContributionCalendarType | null;
-	/** GitHub login the client-side search query is built from. */
 	login: string;
 }
 
@@ -43,7 +41,6 @@ const COPY = {
 	},
 } as const;
 
-/** Pull requests and issues `login` opened in other people's repositories. */
 export const githubActivitySearchUrl = (login: string) =>
 	`https://github.com/search?q=${encodeURIComponent(
 		`involves:${login} -user:${login} author:${login} is:public`,
@@ -80,11 +77,6 @@ export const Activity: FunctionComponent<Props> = ({
 				title={copy.listTitle}
 				description={copy.listDescription}
 			>
-				{/*
-				  Hydrated by GitHubActivityManager in src/client/main.tsx. The
-				  markup below is what a visitor sees before (or instead of) that
-				  call succeeding, so it always offers a way through to the data.
-				*/}
 				<div
 					data-github-activity
 					data-github-login={login}

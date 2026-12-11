@@ -7,8 +7,5 @@ export const outputBlogPostMarkdown: OutputHandler<Context> = async ({
 	content,
 	context,
 }) => {
-	// writeFile rather than writePage: the route already names the file, and it
-	// lands next to the index.html the page handler writes into the same
-	// directory.
 	await writeFile(path, content, context);
 };

@@ -1,10 +1,5 @@
 import path from "node:path";
 
-/**
- * Only the types this repo actually serves. A dev server for two static sites
- * does not need a full mime database as a dependency, and an unknown extension
- * falling back to application/octet-stream is a visible, easily fixed failure.
- */
 const TYPES_BY_EXTENSION: Record<string, string> = {
 	".avif": "image/avif",
 	".css": "text/css; charset=utf-8",

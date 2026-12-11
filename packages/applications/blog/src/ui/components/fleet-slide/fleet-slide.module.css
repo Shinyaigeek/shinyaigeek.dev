@@ -1,11 +1,3 @@
-/*
- * One slide's typography, shared by the deck on a fleet's page and the
- * thumbnail on the index, so a card previews exactly what the deck shows.
- *
- * Everything inside is sized in em off the surface's font-size, and that is
- * sized off the surface's own width (cqi), so a slide reads the same at any
- * size -- the thumbnail is the slide, scaled down, rather than a second layout.
- */
 .surface {
     container-type: inline-size;
     position: relative;
@@ -30,21 +22,15 @@
     word-break: auto-phrase;
 }
 
-/* The deck keeps text readable on a phone, where 2.3cqi is a few pixels. */
 .readable {
     font-size: max(15px, 2.3cqi);
 }
 
-/*
- * No child shrinks: a slide too long for the stage scrolls as one, rather than
- * squeezing its code block into a box with a scrollbar of its own.
- */
 .body > * {
     margin: 0;
     flex-shrink: 0;
 }
 
-/* A slide that opens with an h1 is a title slide: centred and set large. */
 .body:has(> h1:first-child) {
     align-items: center;
     text-align: center;
@@ -136,7 +122,6 @@
     font-size: inherit;
 }
 
-/* The shared highlight.js theme paints its own background; the pre owns it. */
 .body pre code:global(.hljs) {
     background: transparent;
     padding: 0;
@@ -148,8 +133,6 @@
     color: var(--text-muted);
 }
 
-/* The paragraph Markdown wraps a quote in keeps the browser's 1em margins,
-   which nothing above reaches: .body > * only zeroes the slide's own children. */
 .body blockquote > *,
 .body li > p {
     margin: 0;

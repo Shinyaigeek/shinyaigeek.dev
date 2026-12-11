@@ -60,8 +60,6 @@ const COPY = {
 	},
 } as const;
 
-// Hoisted so the defaults are stable references rather than fresh arrays on
-// every render.
 const NO_WORK_EXPERIENCES: Props["workExperiences"] = [];
 const NO_OSS_PROJECTS: Props["ossProjects"] = [];
 
@@ -106,8 +104,6 @@ export const Home: FunctionComponent<Props> = ({
 				</Section>
 			)}
 
-			{/* The full archive lives here, so it comes after the sections a
-			    first-time visitor is most likely to be scanning for. */}
 			<Section
 				eyebrow={copy.writingEyebrow}
 				title={copy.writingTitle}

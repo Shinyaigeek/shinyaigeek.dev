@@ -24,7 +24,6 @@ export const extractBlogMetadata: (
 	});
 };
 
-// Frontmatter is untyped until this predicate has vouched for it.
 const validateMetadata = function (metadata: any): metadata is BlogMetadata {
 	if (typeof metadata !== "object" || metadata === null) {
 		return false;

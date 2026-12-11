@@ -16,8 +16,6 @@ describe("parseFleetContent", () => {
 		expect(slides).toHaveLength(3);
 	});
 
-	// A slide showing YAML frontmatter, or any other code with a `---` line in
-	// it, has to stay one slide.
 	test("does not split on a line of dashes inside a fenced code block", async () => {
 		const { slides, markdown } = await parse(
 			[

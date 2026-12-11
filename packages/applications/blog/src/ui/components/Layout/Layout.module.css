@@ -1,10 +1,7 @@
 .inner {
     position: relative;
-    /* Takes the slack on a short page, so the footer sits at the bottom of the
-       viewport rather than partway up it. */
     flex: 1 0 auto;
     padding-top: var(--header-height);
-    /* clip (not hidden) so that position: sticky keeps working inside */
     overflow-x: clip;
     margin-bottom: 84px;
     z-index: 1;
@@ -36,8 +33,6 @@
     }
 }
 
-/* The design tokens these rules read live in ../../styles/tokens.css. */
-
 .root {
     background: var(--theme-background);
     color: var(--theme-color);
@@ -48,10 +43,6 @@
     flex-direction: column;
 }
 
-/*
- * Warm glow anchored to the top of the page instead of a full-viewport wash.
- * The old version tinted every pixel (including body text) at 0.15 opacity.
- */
 .root::before {
     content: '';
     position: absolute;
@@ -113,12 +104,6 @@
     }
 }
 
-/*
- * Wrapped in :where() so the whole rule carries zero specificity. It is a
- * *default* for bare links; any component that styles its own anchor (nav
- * items, buttons, card titles) then wins with a single class instead of
- * having to out-specify `.root a` with :link/:visited tricks.
- */
 :where(.root) :where(a) {
     text-decoration: none;
     color: var(--anchor-color);
@@ -139,7 +124,6 @@
     border-radius: 2px;
 }
 
-/* Reference Links */
 :global(.reference-link) {
     display: inline-block;
     color: var(--ref-accent-text);
@@ -156,7 +140,6 @@
     transform: translateY(-1px);
 }
 
-/* Reference Definitions */
 :global(.reference-definition) {
     margin: 1.5em 0;
     padding: 1em;
@@ -165,11 +148,10 @@
     border-radius: 0 4px 4px 0;
     font-size: 0.9em;
     line-height: 1.6;
-    scroll-margin-top: 88px; /* Header height + padding */
+    scroll-margin-top: 88px;
     transition: background-color 0.3s ease;
 }
 
-/* Highlight targeted reference */
 :global(.reference-definition):target {
     background-color: var(--ref-highlight-bg);
     border-left-color: var(--ref-accent-highlight);
@@ -203,7 +185,6 @@
     border-bottom: 1px solid;
 }
 
-/* Responsive design for references */
 @media (max-width: 768px) {
     :global(.reference-definition) {
         margin: 1em -1em;

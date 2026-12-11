@@ -3,15 +3,6 @@ import type { Context } from "../../context/context";
 import { Language } from "../../model/language/language.entity";
 import { authorProfiles, siteBaseUrl, siteDescription } from "../site-metadata";
 
-/**
- * /.well-known/agent.json: every machine route this site has, in one fetch.
- *
- * agentfriendly.network names the path but publishes no schema for it, and
- * A2A's agent card describes an agent that can be called, which a static blog
- * is not. So this claims to be neither: it lists what is here, under keys that
- * say what they are, and states the one thing an agent most needs to know
- * before acting -- that nothing here takes input or needs credentials.
- */
 export const generateAgentJson: GenerateHandler<Context> = async ({
 	context,
 }) => {

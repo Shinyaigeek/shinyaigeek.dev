@@ -22,10 +22,6 @@ const COPY = {
 	en: { creator: "Creator", contributor: "Contributor" },
 } as const;
 
-/**
- * `body` is already-rendered markdown HTML; the card only needs the opening
- * sentence or two as plain text, so tags are stripped rather than injected.
- */
 const toPlainText = (html: string): string =>
 	html
 		.replace(/<[^>]*>/g, " ")

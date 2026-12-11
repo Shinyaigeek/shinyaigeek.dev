@@ -38,10 +38,6 @@ jobs:
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - uses: ./.github/actions/setup
-            # Components use named imports from *.module.css, which resolve through
-            # the typed-css-modules output committed alongside each stylesheet. A
-            # stylesheet changed without rerunning `generate:tcm` fails here, which
-            # is the point.
             - name: Typecheck every package
               run: pnpm run typecheck
 
@@ -66,9 +62,6 @@ jobs:
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
             - uses: ./.github/actions/setup
-            # Catches a broken build here rather than at deploy time. Deliberately
-            # without GITHUB_TOKEN: the build has to stay able to drop the
-            # contribution calendar and carry on.
             - name: Build the blog
               run: pnpm --filter blog build
             - name: Build labs

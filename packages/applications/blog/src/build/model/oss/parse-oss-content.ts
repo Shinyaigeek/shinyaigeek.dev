@@ -6,7 +6,6 @@ import type { OSSProjectMetadata } from "./oss.entity";
 interface ParseOSSContentResult {
 	metadata: OSSProjectMetadata;
 	body: string;
-	/** The frontmatter-stripped source, for the profile's Markdown. */
 	markdown: string;
 }
 

@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-/**
- * Every generated page advertises an OG image at its own path, and og:url has to
- * be the page's absolute URL. Both used to drift silently: /post/ claimed to be
- * the home page, /profile lost its trailing slash and pointed og:image at
- * "/profileogp.png", and the fleet pages referenced cards nobody generated.
- * Nothing failed -- the markup was simply wrong. This runs after the build so a
- * mismatch stops it instead.
- */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -34,7 +26,6 @@ for (const page of pages) {
 			new RegExp(`<meta property="${property}" content="([^"]*)"`),
 		)?.[1];
 
-	// public/ja/post/ -> ja + /post/
 	const rel = path.relative(PUBLIC_DIR, path.dirname(page));
 	const [langDir, ...rest] = rel.split(path.sep);
 	const language = langDir === "en" ? "en" : "ja";

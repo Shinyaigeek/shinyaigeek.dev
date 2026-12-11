@@ -9,13 +9,10 @@ const config: webpack.Configuration = merge(
 		entry: {
 			build: "./src/build/build.ts",
 		},
-		// `pnpm build` is a production build; webpack warns when mode is unset.
 		mode: "production",
 		output: {
 			filename: "[name].js",
 			path: LABS_DIST_DIRECTORY,
-			// The package is type: module, so `node ./dist/build.js` reads the
-			// bundle as ESM and a default CommonJS bundle would die on `module`.
 			chunkFormat: "module",
 			library: {
 				type: "module",
@@ -34,9 +31,6 @@ const config: webpack.Configuration = merge(
 			],
 		},
 		plugins: [
-			// The page components import their stylesheets, so something has to
-			// handle the CSS even though this build only needs the class name map
-			// out of it. The extracted file lands in dist/, which is not deployed.
 			new MiniCssExtractPlugin({
 				filename: "ignored.css",
 			}),

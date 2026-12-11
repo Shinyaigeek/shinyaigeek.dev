@@ -4,13 +4,6 @@ import type { OSSProject } from "../../model/oss/oss.entity";
 import type { WorkExperience } from "../../model/work-experience/work-experience.entity";
 import { linkItem } from "./document";
 
-// The entries more than one page's Markdown lists: the home page shows a slice
-// of what the post index and the profile show in full.
-
-/**
- * An article written here links to its Markdown, the way llms.txt does. One
- * published elsewhere has no Markdown of ours, so it links to where it is.
- */
 export const recentItemEntry = (item: RecentItem, baseUrl: string) =>
 	item.media
 		? linkItem(

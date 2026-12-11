@@ -18,8 +18,6 @@ const parseAccept = (accept: string): MediaRange[] =>
 		return Number.isNaN(q) ? [] : [{ type, subtype, q }];
 	});
 
-// RFC 9110 12.5.1: a media type takes the q of the most specific range that
-// matches it, so `text/html;q=0.5, */*` still ranks HTML at 0.5.
 const qualityOf = (ranges: MediaRange[], mediaType: string): number => {
 	const [type, subtype] = mediaType.split("/");
 	const exact = ranges.find((r) => r.type === type && r.subtype === subtype);
@@ -28,10 +26,6 @@ const qualityOf = (ranges: MediaRange[], mediaType: string): number => {
 	return (exact ?? typeWildcard ?? anyWildcard)?.q ?? 0;
 };
 
-/**
- * Markdown only when a client names `text/markdown` and ranks it strictly
- * above HTML; a tie, or a client that only says `*\/*`, gets the page.
- */
 export const preferredRepresentation = (
 	accept: string | null,
 ): Representation => {
@@ -49,11 +43,6 @@ export const preferredRepresentation = (
 	return markdown.q > html ? "markdown" : "html";
 };
 
-/**
- * The hosts that do not name a language. ja. and en. are a language someone
- * already chose, often through the switcher on the page, so they are never
- * redirected away from.
- */
 const UNLOCALIZED_HOSTS = new Set(["shinyaigeek.dev", "www.shinyaigeek.dev"]);
 
 const englishRedirect = (request: Request, url: URL): Response | null => {
@@ -97,12 +86,6 @@ const withHeaders = (
 	});
 };
 
-/**
- * On the bare and www hosts, sends visitors who prefer English to the English
- * host and leaves everyone else on the Japanese one. A directory request that prefers `text/markdown`
- * gets the page's `index.md` twin instead of its HTML. Only document requests
- * are considered; anything else falls straight through.
- */
 export const handleRequest = async (request: Request): Promise<Response> => {
 	const url = new URL(request.url);
 	const isDirectory = url.pathname.endsWith("/");
@@ -127,8 +110,6 @@ export const handleRequest = async (request: Request): Promise<Response> => {
 			method: request.method,
 			headers: request.headers,
 		});
-		// A 304 answers the client's validator for the .md itself, so it is the
-		// twin's answer to pass on, not a sign that there is no twin.
 		if (markdown.ok || markdown.status === 304) {
 			return withHeaders(
 				markdown,

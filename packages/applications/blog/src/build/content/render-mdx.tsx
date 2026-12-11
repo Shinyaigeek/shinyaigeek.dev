@@ -10,14 +10,6 @@ interface Plugins {
 	rehypePlugins?: PluggableList;
 }
 
-/**
- * Renders MDX source to the HTML a page embeds.
- *
- * Every piece of content goes through here -- articles, fleet slides, profile
- * entries -- so all of it can use the components in `contentComponents`, and
- * GFM is on everywhere. Pages ship no hydration, so a component in content is
- * rendered once, here, and reaches the reader as plain markup.
- */
 export const renderMdx = async (
 	source: string,
 	{ remarkPlugins = [], rehypePlugins = [] }: Plugins = {},
@@ -26,7 +18,6 @@ export const renderMdx = async (
 		...runtime,
 		remarkPlugins: [remarkGfm, ...remarkPlugins],
 		rehypePlugins,
-		// Keep GFM's `align` attribute as the stylesheets already expect it.
 		tableCellAlignToStyle: false,
 	});
 

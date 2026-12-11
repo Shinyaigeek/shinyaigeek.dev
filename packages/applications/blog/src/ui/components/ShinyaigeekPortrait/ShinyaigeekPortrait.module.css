@@ -71,7 +71,6 @@
     gap: 1rem;
 }
 
-
 @keyframes earthX {
     0%, 100% {
         transform: translateX(-84px);
@@ -148,11 +147,6 @@
 }
 
 @media (max-width: 768px) {
-    /*
-     * On phones this sits permanently on top of body copy — there is no
-     * margin for it to float into. The SNS links it exposes are already in
-     * the hero and the footer, so it is desktop-only rather than dismissible.
-     */
     .fixedPortrait {
         display: none;
     }

@@ -14,7 +14,6 @@ runs:
           run: |
               corepack enable pnpm
         - id: pnpm-cache
-          # GitHub disabled `::set-output` in 2023; $GITHUB_OUTPUT replaces it.
           run: echo "pnpm_cache_dir=$(pnpm store path)" >> "$GITHUB_OUTPUT"
           shell: bash
         - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

@@ -21,8 +21,6 @@ export const generateBlogIndexPage: GenerateHandler<Context> = async ({
 	const language = context.language;
 	const items = await getRecentItems(language);
 
-	// This page used to describe itself as the home page: same title, and
-	// path="/", which made og:url and the OG image point at "/" instead of here.
 	return renderToStaticMarkup(
 		<Shell
 			language={language}

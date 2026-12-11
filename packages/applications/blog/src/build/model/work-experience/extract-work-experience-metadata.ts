@@ -25,7 +25,6 @@ export const extractWorkExperienceMetadata: (
 };
 
 const validateMetadata = function (
-	// Frontmatter is untyped until this predicate has vouched for it.
 	metadata: any,
 ): metadata is WorkExperienceMetadata {
 	if (typeof metadata !== "object" || metadata === null) {
@@ -44,7 +43,6 @@ const validateMetadata = function (
 		return false;
 	}
 
-	// Optional fields
 	if (metadata.endDate !== undefined && typeof metadata.endDate !== "string") {
 		return false;
 	}

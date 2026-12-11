@@ -5,11 +5,6 @@
     gap: 1rem;
 }
 
-/*
- * 16:9, as wide as the column allows but never taller than what is left of the
- * viewport under the header, the fleet's heading and the controls -- so the
- * whole deck and its controls fit on one screen without scrolling.
- */
 .stage {
     --reserved: 310px;
     width: min(100%, calc((100svh - var(--reserved)) * 16 / 9));
@@ -55,7 +50,6 @@
         visibility 0s;
 }
 
-/* Long slides scroll from the top rather than being cut off at both ends. */
 .slide[data-state='current'] {
     justify-content: safe center;
 }
@@ -112,12 +106,10 @@
     margin-left: 0.25rem;
 }
 
-/* display: inline-flex above would otherwise beat the hidden attribute. */
 .navButton[hidden] {
     display: none;
 }
 
-/* One segment per slide: where you are, how far there is to go, and a way there. */
 .segments {
     flex: 1;
     display: flex;
@@ -179,14 +171,12 @@
     color: var(--text-muted);
 }
 
-/* No keyboard to speak of on a touch screen; the swipe is self-evident. */
 @media (hover: none) {
     .hint {
         display: none;
     }
 }
 
-/* Full screen: the deck on its own, as large as the screen allows. */
 .viewer:fullscreen {
     justify-content: center;
     padding: 2rem;
@@ -202,10 +192,6 @@
     display: none;
 }
 
-/*
- * A phone held upright: a 16:9 deck there is a thin strip of illegibly small
- * text, so the stage takes the screen's own shape instead.
- */
 @media (max-width: 640px) {
     .stage {
         width: 100%;

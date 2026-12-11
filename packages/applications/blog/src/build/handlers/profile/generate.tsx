@@ -26,7 +26,6 @@ import { ossSummary, period, workExperienceSummary } from "../markdown/entries";
 import { authorProfiles, siteBaseUrl, siteDescription } from "../site-metadata";
 import { profilePageJsonLd } from "../structured-data";
 
-/** Everything the profile shows, which its page and its Markdown both render. */
 const loadProfile = async (language: Language) => {
 	const fileIOInfrastructure = new NodeFileIOInfrastructure();
 	const filePathInfrastructure = new NodeFilePathImplementation();
@@ -73,7 +72,6 @@ export const generateProfilePage: GenerateHandler<Context> = async ({
 		<Shell
 			language={context.language}
 			title="Profile | shinyaigeek.dev"
-			// The missing trailing slash here made og:image "/profileogp.png".
 			path="/profile/"
 			description={siteDescription(context.language)}
 			markdown
@@ -165,10 +163,5 @@ export const generateProfileMarkdown: GenerateHandler<Context> = async ({
 	);
 };
 
-/**
- * One profile entry: its parts as paragraphs, with whichever ones the entry's
- * frontmatter leaves out simply absent. It ends with a blank line, so the next
- * entry's heading starts a block of its own.
- */
 const blocks = (...parts: (string | 0 | false | undefined)[]) =>
 	`${parts.filter(Boolean).join("\n\n")}\n`;

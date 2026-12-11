@@ -54,8 +54,6 @@
     margin: 0.25rem 0;
 }
 
-/* The calendar emoji added noise on every single row; the monospace date
-   already reads as metadata. */
 .dateIcon {
     display: none;
 }

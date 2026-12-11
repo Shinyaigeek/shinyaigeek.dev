@@ -1,9 +1,3 @@
-/**
- * The client entry doubles as the stylesheet entry: the server build targets
- * node and emits no CSS, so every page component has to be reachable from here
- * for its styles to land in the extracted stylesheet.
- */
-
 import { Layout } from "../ui/components/Layout/Layout";
 import { Activity } from "../ui/pages/Activity/Activity";
 import {
@@ -33,7 +27,6 @@ FleetDetail;
 FleetIndex;
 /* oxlint-enable no-unused-expressions */
 
-// Theme management
 class ThemeManager {
 	private theme: "light" | "dark" | "system" = "system";
 
@@ -42,7 +35,6 @@ class ThemeManager {
 	}
 
 	private init() {
-		// Load saved theme from localStorage
 		const savedTheme = localStorage.getItem("theme") as
 			| "light"
 			| "dark"
@@ -51,10 +43,8 @@ class ThemeManager {
 			this.theme = savedTheme;
 		}
 
-		// Apply initial theme
 		this.applyTheme();
 
-		// Listen for system theme changes
 		window
 			.matchMedia("(prefers-color-scheme: dark)")
 			.addEventListener("change", () => {
@@ -63,18 +53,11 @@ class ThemeManager {
 				}
 			});
 
-		// Setup theme toggle buttons
 		this.setupToggleButtons();
 
-		// Keep the embedded Alter Ego iframe in step with our theme.
 		this.setupAlterEgoFrameSync();
 	}
 
-	// The Alter Ego chat lives in a cross-origin iframe that can't inherit our
-	// chosen theme (iframes only see the visitor's OS `prefers-color-scheme`).
-	// We're the source of truth, so we hand it the resolved scheme: bake it into
-	// the src for a correct first paint, and postMessage on every change so it
-	// follows our toggle live without reloading (which would drop the chat/auth).
 	private getAlterEgoFrame(): HTMLIFrameElement | null {
 		return document.querySelector<HTMLIFrameElement>("[data-alterego-frame]");
 	}
@@ -82,10 +65,7 @@ class ThemeManager {
 	private setupAlterEgoFrameSync() {
 		const frame = this.getAlterEgoFrame();
 		if (!frame) return;
-		// Re-push once loaded, covering cache/races where the src param below
-		// didn't take effect before the embed's listener was ready.
 		frame.addEventListener("load", () => this.postThemeToAlterEgo());
-		// Set the theme param once so the embed's first paint already matches.
 		try {
 			const url = new URL(frame.src, window.location.href);
 			if (url.searchParams.get("theme") !== this.getResolvedTheme()) {
@@ -106,10 +86,8 @@ class ThemeManager {
 		const resolvedTheme = this.getResolvedTheme();
 		document.documentElement.setAttribute("data-theme", resolvedTheme);
 
-		// Update toggle button icons
 		this.updateToggleButtons();
 
-		// Keep the embedded Alter Ego iframe in step (no-op before it exists/loads).
 		this.postThemeToAlterEgo();
 	}
 
@@ -167,7 +145,6 @@ class ThemeManager {
 	}
 }
 
-// Mobile menu management
 class MobileMenuManager {
 	private hamburgerButton: HTMLElement | null = null;
 	private mobileMenu: HTMLElement | null = null;
@@ -178,7 +155,6 @@ class MobileMenuManager {
 	}
 
 	private init() {
-		// Find hamburger button and mobile menu using data attributes
 		this.hamburgerButton = document.querySelector("[data-hamburger-menu]");
 		this.mobileMenu = document.querySelector("[data-mobile-menu]");
 
@@ -186,12 +162,10 @@ class MobileMenuManager {
 			return;
 		}
 
-		// Setup click handler
 		this.hamburgerButton.addEventListener("click", () => {
 			this.toggleMenu();
 		});
 
-		// Close menu when clicking outside
 		document.addEventListener("click", (event) => {
 			if (
 				this.isOpen &&
@@ -202,7 +176,6 @@ class MobileMenuManager {
 			}
 		});
 
-		// Close menu on escape key
 		document.addEventListener("keydown", (event) => {
 			if (event.key === "Escape" && this.isOpen) {
 				this.closeMenu();
@@ -239,7 +212,6 @@ class MobileMenuManager {
 	}
 }
 
-// Language dropdown management
 class LanguageDropdownManager {
 	private trigger: HTMLElement | null = null;
 	private dropdown: HTMLElement | null = null;
@@ -250,7 +222,6 @@ class LanguageDropdownManager {
 	}
 
 	private init() {
-		// Find trigger button and dropdown
 		this.trigger = document.querySelector("[data-language-trigger]");
 		this.dropdown = document.querySelector("[data-language-dropdown]");
 
@@ -258,13 +229,11 @@ class LanguageDropdownManager {
 			return;
 		}
 
-		// Setup click handler
 		this.trigger.addEventListener("click", (event) => {
 			event.preventDefault();
 			this.toggleDropdown();
 		});
 
-		// Close dropdown when clicking outside
 		document.addEventListener("click", (event) => {
 			if (
 				this.isOpen &&
@@ -275,7 +244,6 @@ class LanguageDropdownManager {
 			}
 		});
 
-		// Close dropdown on escape key
 		document.addEventListener("keydown", (event) => {
 			if (event.key === "Escape" && this.isOpen) {
 				this.closeDropdown();
@@ -310,7 +278,6 @@ class LanguageDropdownManager {
 	}
 }
 
-// Reference scroll management
 class ReferenceScrollManager {
 	private readonly HEADER_HEIGHT = 72;
 	private readonly ADDITIONAL_PADDING = 16;
@@ -321,13 +288,10 @@ class ReferenceScrollManager {
 	}
 
 	private init() {
-		// Handle clicks on reference links and footnote links
 		document.addEventListener("click", this.handleReferenceClick.bind(this));
 
-		// Handle browser back/forward navigation
 		window.addEventListener("hashchange", this.handleHashChange.bind(this));
 
-		// Handle initial page load with hash
 		if (document.readyState === "loading") {
 			document.addEventListener(
 				"DOMContentLoaded",
@@ -359,21 +323,17 @@ class ReferenceScrollManager {
 		const href = link.getAttribute("href");
 		if (!href || !href.startsWith("#")) return;
 
-		// Prevent default scroll behavior
 		event.preventDefault();
 
-		// Find target element
 		const targetId = href.slice(1);
 		const target = document.getElementById(targetId);
 
 		if (target) {
 			this.scrollToElementWithOffset(target);
 
-			// Update URL hash without triggering scroll
 			if (history.pushState) {
 				history.pushState(null, "", href);
 			} else {
-				// Fallback for older browsers
 				window.location.hash = href;
 			}
 		}
@@ -384,7 +344,6 @@ class ReferenceScrollManager {
 		if (hash) {
 			const target = document.getElementById(hash.slice(1));
 			if (target) {
-				// Small delay to ensure page is loaded
 				setTimeout(() => {
 					this.scrollToElementWithOffset(target);
 				}, 100);
@@ -393,15 +352,6 @@ class ReferenceScrollManager {
 	}
 }
 
-/**
- * Drives the slide deck on a fleet page.
- *
- * Every slide and every progress segment carries `data-state` -- past, current
- * or future -- rather than a CSS class: this used to rebuild the CSS module's
- * hashed class name by string surgery, which quietly stopped matching when the
- * hashing scheme changed, and the slide never moved. Past and future are kept
- * apart so a slide can leave in the direction the reader is going.
- */
 class FleetManager {
 	private currentSlide = 0;
 	private totalSlides = 0;
@@ -441,10 +391,7 @@ class FleetManager {
 		this.totalSlides = this.slides.length;
 		this.currentSlide = this.slideFromHash() ?? 0;
 
-		// Tapping either half of the deck moves through it, which is how a phone
-		// reader will reach for it.
 		this.container?.addEventListener("click", (event) => {
-			// Let links inside a slide behave normally, and leave a text selection be.
 			if ((event.target as HTMLElement).closest("a, button")) return;
 			if (window.getSelection()?.toString()) return;
 
@@ -470,8 +417,6 @@ class FleetManager {
 			this.fullscreenButton.addEventListener("click", () =>
 				this.toggleFullscreen(),
 			);
-			// Escape leaves full screen without going through the button, so the
-			// pressed state follows the document rather than the clicks.
 			document.addEventListener("fullscreenchange", () => {
 				this.fullscreenButton?.setAttribute(
 					"aria-pressed",
@@ -481,9 +426,6 @@ class FleetManager {
 		}
 
 		document.addEventListener("keydown", (event) => {
-			// Don't hijack keys while someone is typing. The target is the document
-			// itself for a key pressed with nothing focused, and that has no
-			// closest(), so check before calling it.
 			const target = event.target;
 			if (
 				target instanceof HTMLElement &&
@@ -526,8 +468,6 @@ class FleetManager {
 
 		this.setupSwipe();
 
-		// So a shared /fleets/<slug>/#slide-3 opens on that slide, and the back
-		// button steps through the deck.
 		window.addEventListener("hashchange", () => {
 			const slide = this.slideFromHash();
 			if (slide !== null) this.goTo(slide, { updateHash: false });
@@ -544,7 +484,6 @@ class FleetManager {
 		}
 	}
 
-	/** Reads "#slide-3" as index 2, ignoring anything out of range. */
 	private slideFromHash(): number | null {
 		const match = /^#slide-(\d+)$/.exec(window.location.hash);
 		if (!match) return null;
@@ -575,7 +514,6 @@ class FleetManager {
 				if (!touch) return;
 				const deltaX = touch.clientX - startX;
 				const deltaY = touch.clientY - startY;
-				// Ignore mostly-vertical movement so scrolling a slide still works.
 				if (Math.abs(deltaX) < 50 || Math.abs(deltaX) < Math.abs(deltaY))
 					return;
 				if (deltaX < 0) {
@@ -614,8 +552,6 @@ class FleetManager {
 		this.slides.forEach((slide, index) => {
 			const state = this.stateOf(index);
 			slide.dataset.state = state;
-			// Inactive slides are visually hidden, so hide them from assistive
-			// technology as well instead of reading the whole deck at once.
 			if (state === "current") {
 				slide.removeAttribute("aria-hidden");
 				slide.scrollTop = 0;
@@ -654,17 +590,6 @@ class FleetManager {
 	}
 }
 
-/**
- * Fills in the "pull requests & issues in other repositories" list on
- * /activity/.
- *
- * This is read from the browser rather than baked in at build time so the list
- * is always current. The GitHub search API allows unauthenticated calls at 10
- * requests per minute per IP, which is fine for this traffic but can be
- * exhausted — so every failure path restores the server-rendered fallback link
- * instead of leaving an empty section behind. Item titles are third-party text
- * and are only ever written via textContent.
- */
 class GitHubActivityManager {
 	private container: HTMLElement | null;
 
@@ -753,7 +678,6 @@ class GitHubActivityManager {
 		list.className = activityList;
 
 		for (const entry of items) {
-			// html_url is https://github.com/{owner}/{repo}/{pull|issues}/{number}
 			const [, , , owner, repo] = entry.html_url.split("/");
 
 			const listItem = document.createElement("li");
@@ -790,8 +714,6 @@ class GitHubActivityManager {
 	}
 }
 
-// Initialize managers. Each constructor wires up its own DOM listeners, so the
-// instances are intentionally not retained.
 /* oxlint-disable no-new */
 new ThemeManager();
 new MobileMenuManager();

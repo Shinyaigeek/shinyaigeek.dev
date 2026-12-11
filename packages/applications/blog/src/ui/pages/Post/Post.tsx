@@ -28,7 +28,6 @@ export const Post: FunctionComponent<Props> = function Post({
 			<PostMetaInfo title={title} tags={tags} publishedAt={publishedAt} />
 			<div
 				className={postContent}
-				// The post body is rendered from in-repo markdown at build time.
 				dangerouslySetInnerHTML={{
 					__html: content,
 				}}

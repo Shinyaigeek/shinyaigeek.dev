@@ -28,8 +28,6 @@ export const generateSitemapPage: GenerateHandler<Context> = async ({
 
 	const blogPosts = unwrapOk(blogPostResults);
 
-	// Fleets are pages too; they were missing from the sitemap entirely, so
-	// nothing but a direct link could lead anyone to them.
 	const fleetResults = await new GetFleetsUsecase(
 		new FleetRepository(fileIOInfrastructure, filePathInfrastructure),
 	).getFleets(context.language);
@@ -37,7 +35,7 @@ export const generateSitemapPage: GenerateHandler<Context> = async ({
 
 	const language = context.language;
 	const baseUrl = siteBaseUrl(language);
-	const currentDate = new Date().toISOString().split("T")[0]; // YYYY-MM-DD format
+	const currentDate = new Date().toISOString().split("T")[0];
 
 	const staticUrls = [
 		{
@@ -66,7 +64,6 @@ export const generateSitemapPage: GenerateHandler<Context> = async ({
 		},
 	];
 
-	// Only list the fleet index where there is something in it.
 	const fleetIndexUrls =
 		fleets.length > 0
 			? [
@@ -80,8 +77,6 @@ export const generateSitemapPage: GenerateHandler<Context> = async ({
 			: [];
 
 	const blogUrls = blogPosts.map((post) => ({
-		// Trailing slash: the pages live at /post/<slug>/, and the sitemap was
-		// advertising URLs that redirect.
 		loc: `${baseUrl}/post/${post.metadata.path}/`,
 		lastmod: currentDate,
 		changefreq: "monthly",
