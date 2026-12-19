@@ -38,3 +38,9 @@ jobs:
                   scp -i ~/.ssh/deploy_key -P "$SSH_PORT" -r \
                       packages/applications/labs/public \
                       "$SSH_USER@$SSH_HOST:/var/www/labs/"
+
+            - uses: ./.github/actions/purge-cloudflare-cache
+              with:
+                  zone-id: 2ce8592f0e245b4175a9a14af079b586
+                  api-token: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
+                  hosts: labs.shinyaigeek.dev

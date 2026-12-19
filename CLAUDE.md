@@ -429,7 +429,16 @@ A push to main runs `.github/workflows/main.yml`: `ci.yml` first, then the deplo
 | `deploy_labs.yml` | labs' `public/` into `/var/www/labs/public/` | on demand |
 | `deploy_worker.yml` | the Worker, with `wrangler deploy` | on demand; from `main.yml` only when the push touched `packages/applications/worker/`, the lockfile or the workspace file |
 
-Each deploy job has its own `concurrency` group, so a nightly or manual run queues behind the one a push started rather than racing it. All of them read their secrets from the **Production** environment: `VPS_SECRET_KEY` and `SSH_*` for the VPS, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for the Worker. The Worker's routes are declared in `wrangler.toml`, and a deploy sets exactly those. `ops/` holds the older shell-script equivalents plus the h2o config.
+Each deploy job has its own `concurrency` group, so a nightly or manual run queues behind the one a push started rather than racing it. All of them read their secrets from the **Production** environment: `VPS_SECRET_KEY` and `SSH_*` for the VPS, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for the Worker.
+
+Every host is proxied by Cloudflare, so both VPS deploys end by purging its
+cache through `.github/actions/purge-cloudflare-cache`: the blog purges the
+bare, www, ja. and en. hosts, labs purges only its own. The zone ID is written into the
+workflows; the one secret is `CLOUDFLARE_CACHE_PURGE_TOKEN`, a token with
+nothing but Zone > Cache Purge on shinyaigeek.dev — kept apart from the Worker's token
+so that a job running a full dependency install cannot deploy the Worker. A
+failed purge fails the deploy after the files have already landed: rerunning
+it is safe. The Worker's routes are declared in `wrangler.toml`, and a deploy sets exactly those. `ops/` holds the older shell-script equivalents plus the h2o config.
 
 Neither VPS deploy creates its target directory — scp will not create the parent — and neither installs `ops/h2o.conf`. That still goes up by hand with `ops/update-h2o.sh`, followed by an h2o reload.
 
