@@ -1,0 +1,36 @@
+name: Purge Cloudflare cache
+description: Purge everything Cloudflare has cached for the given hosts
+
+inputs:
+    zone-id:
+        description: The shinyaigeek.dev zone's ID
+        required: true
+    api-token:
+        description: A token with Zone > Cache Purge on that zone
+        required: true
+    hosts:
+        description: Hostnames to purge, separated by spaces
+        required: true
+
+runs:
+    using: composite
+    steps:
+        - name: Purge Cloudflare cache
+          shell: bash
+          env:
+              ZONE_ID: ${{ inputs.zone-id }}
+              API_TOKEN: ${{ inputs.api-token }}
+              HOSTS: ${{ inputs.hosts }}
+          run: |
+              set -euo pipefail
+              body=$(jq -nc --arg hosts "$HOSTS" '{hosts: ($hosts | split(" ") | map(select(. != "")))}')
+              response=$(curl -sS -X POST \
+                  "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+                  -H "Authorization: Bearer $API_TOKEN" \
+                  -H "Content-Type: application/json" \
+                  --data "$body")
+              if [ "$(jq -r '.success' <<<"$response")" != "true" ]; then
+                  echo "::error::Cloudflare cache purge failed: $(jq -c '.errors' <<<"$response")"
+                  exit 1
+              fi
+              echo "Purged: $HOSTS"
