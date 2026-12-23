@@ -339,6 +339,24 @@
     }
 }
 
+@media (prefers-color-scheme: dark) {
+    .invertOnDark img {
+        filter: brightness(0) invert(1);
+    }
+}
+
+:global(html[data-theme="dark"]) {
+    .invertOnDark img {
+        filter: brightness(0) invert(1);
+    }
+}
+
+:global(html[data-theme="light"]) {
+    .invertOnDark img {
+        filter: none;
+    }
+}
+
 .skillsSection {
     display: flex;
     flex-wrap: wrap;

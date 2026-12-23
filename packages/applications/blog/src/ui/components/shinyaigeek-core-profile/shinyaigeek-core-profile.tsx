@@ -4,6 +4,7 @@ import {
 	forLight,
 	glitch,
 	hello,
+	invertOnDark,
 	jobGlitch,
 	mail,
 	mySnsBox,
@@ -91,6 +92,7 @@ export const ShinyaigeekCoreProfile: FunctionComponent = function () {
 						href="https://github.com/Shinyaigeek"
 						target="_blank"
 						rel="noopener noreferrer"
+						className={invertOnDark}
 					>
 						<img
 							src={"/assets/static/github.svg"}
