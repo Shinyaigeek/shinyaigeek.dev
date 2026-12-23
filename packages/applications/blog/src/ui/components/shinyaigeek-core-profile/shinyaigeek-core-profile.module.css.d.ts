@@ -3,6 +3,7 @@ declare const styles: {
   readonly "forLight": string;
   readonly "glitch": string;
   readonly "hello": string;
+  readonly "invertOnDark": string;
   readonly "jobGlitch": string;
   readonly "mail": string;
   readonly "mySnsBox": string;
