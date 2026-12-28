@@ -305,6 +305,7 @@ reach, because that package pins the vulnerable version or a range below the fix
 | override | why it can't come from upstream | drop it when |
 | --- | --- | --- |
 | `typed-css-modules>glob` | its newest release asks for glob ^10; the fix is in 14 | typed-css-modules moves to glob 14 |
+| `@ladle/react>koa` | its newest release asks for koa ^2; the fix is only in 3.3.1, and no 2.x carries it | ladle moves to koa 3 |
 
 Each is scoped to the one parent that needs it, so nothing else in the tree is
 moved. When `pnpm audit` goes red again, check this table before adding a row:
