@@ -41,3 +41,4 @@ audit:
 overrides:
   rollup: 4.62.2
   typed-css-modules>glob: ^14.0.3
+  '@ladle/react>koa': ^3.3.1
